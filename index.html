@@ -334,7 +334,7 @@
     // Ganti SUPABASE_URL dan SUPABASE_ANON_KEY dengan milik project Supabase kamu
     const SUPABASE_URL = 'https://wnjkzppgwtrpffizoyqc.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_lI1KAqp1O_hjoaUaq_XwnQ_KT71RnOY';
-    const ADMIN_PIN = '667789'; // Ganti dengan PIN admin rahasiamu
+    const ADMIN_PIN = '123456'; // Ganti dengan PIN admin rahasiamu
 
     let sb = null;
     try {
@@ -985,8 +985,15 @@
         box.innerHTML = `
           <div class="text-xs font-semibold text-sky-400">Jenjang 2 • ${sc.title}</div>
           <p class="text-xs text-slate-400">Misi: ${sc.userGoal}</p>
-          <div id="d-chat" class="h-56 overflow-y-auto p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-sm">
-            <div class="text-left"><span class="inline-block px-3 py-2 rounded-xl bg-slate-800 text-slate-100">${sc.opening}</span></div>
+          <div class="flex items-center gap-3 text-[11px] pb-1">
+            <span class="inline-flex items-center gap-1.5 text-sky-300"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Aplikasi (AI)</span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Giliran Kamu (Baca / Ucapkan)</span>
+          </div>
+          <div id="d-chat" class="h-56 overflow-y-auto p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5 text-sm">
+            <div class="text-left">
+              <div class="text-[10px] font-semibold text-sky-400 mb-0.5">🤖 AI (Partner)</div>
+              <span class="inline-block px-3.5 py-2 rounded-2xl rounded-tl-sm bg-sky-900/60 border border-sky-500/40 text-sky-100">${sc.opening}</span>
+            </div>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
             <button id="d-mic-btn" onclick="startDialogVoice(false)" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition">🎤 Bicara</button>
@@ -1088,6 +1095,15 @@
       rec.start();
     }
 
+    function speakCorrection(text, rate = 0.92) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
     function checkL1Speech() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const fb = document.getElementById('stage-fb');
@@ -1111,7 +1127,8 @@
           addXP(score >= 90 ? 15 : 10, 'Repeating', { badge: state.stats.repeatDone === 1 ? 'First Voice' : null });
           fb.innerHTML = `<span class="text-emerald-400">Bagus (${score}%)! "${said}"</span>`;
         } else {
-          fb.innerHTML = `<span class="text-amber-300">Skor ${score}%. Terdengar: "${said}". Coba lagi ya.</span>`;
+          fb.innerHTML = `<span class="text-amber-300">Skor ${score}%. Terdengar: "${said}". Dengarkan contoh yang benar, lalu coba lagi ya.</span>`;
+          speakCorrection(`Try saying it like this: ${item.text}`, 0.88);
         }
       };
       rec.start();
@@ -1120,9 +1137,9 @@
     function nextL1() {
       l1Index++;
       if (l1Index > 0 && l1Index % 5 === 0) offerSmartInterlude(1);
-      if (l1Index >= 10 && state.currentStage === 'l1') {
-        state.currentStage = 'l2';
-        state.unlockedMaxLevel = Math.max(state.unlockedMaxLevel || 1, 2);
+      if (l1Index >= 10 && (state.unlockedMaxLevel || 1) < 2) {
+        state.unlockedMaxLevel = 2;
+        showToast('🎉 Jenjang 2 (Dialog + Teks) sudah terbuka! Kamu bisa lanjut atau tetap latihan di Jenjang 1.');
       }
       saveState();
       renderCurrentStage();
@@ -1176,7 +1193,7 @@
       if (micBtn) micBtn.disabled = true;
 
       const chat = document.getElementById('d-chat');
-      chat.innerHTML += `<div class="text-right"><span class="inline-block px-3 py-2 rounded-xl bg-emerald-600 text-white">${txt}</span></div>`;
+      chat.innerHTML += `<div class="text-right"><div class="text-[10px] font-semibold text-emerald-400 mb-0.5">🎤 Kamu</div><span class="inline-block px-3.5 py-2 rounded-2xl rounded-tr-sm bg-emerald-600 border border-emerald-400/40 text-white">${txt}</span></div>`;
       chat.scrollTop = chat.scrollHeight;
 
       dialogHistory.push({ role: 'user', text: txt });
@@ -1195,7 +1212,7 @@
         const reply = data.reply || 'Got it! Could you tell me a bit more?';
         dialogHistory.push({ role: 'model', text: reply });
 
-        chat.innerHTML += `<div class="text-left"><span onclick="this.classList.add('revealed'); l5Peeked=true;" class="${blur ? 'blur-text cursor-pointer' : ''} inline-block px-3 py-2 rounded-xl bg-slate-800 text-slate-100">${reply}</span></div>`;
+        chat.innerHTML += `<div class="text-left"><div class="text-[10px] font-semibold text-sky-400 mb-0.5">🤖 AI (Partner)</div><span onclick="this.classList.add('revealed'); l5Peeked=true;" class="${blur ? 'blur-text cursor-pointer' : ''} inline-block px-3.5 py-2 rounded-2xl rounded-tl-sm bg-sky-900/60 border border-sky-500/40 text-sky-100">${reply}</span></div>`;
         chat.scrollTop = chat.scrollHeight;
         speakText(reply, 1.0);
       } catch (e) {
@@ -1373,17 +1390,25 @@
             fb.innerHTML = `<span class="text-emerald-400">Mantap! Ejaan benar: <b>${s.spelling}</b> (Terdengar: "${saidRaw}")</span>`;
           } else {
             fb.innerHTML = `<span class="text-amber-300">Terdengar: "${saidRaw}". Ejaan benar: <b>${s.spelling}</b></span>`;
+            const spokenSpelling = (s.spelling || '').split('-').join(', ');
+            speakCorrection(`Not quite. The correct spelling is: ${spokenSpelling}`, 0.85);
           }
         } else if (s.answer) {
           const ok = said.includes(s.answer.toLowerCase().split('/')[0].trim());
-          fb.innerHTML = ok
-            ? `<span class="text-emerald-400">Benar! "${saidRaw}"</span>`
-            : `<span class="text-amber-300">Terdengar: "${saidRaw}". Jawaban: <b>${s.answer}</b></span>`;
+          if (ok) {
+            fb.innerHTML = `<span class="text-emerald-400">Benar! "${saidRaw}"</span>`;
+          } else {
+            fb.innerHTML = `<span class="text-amber-300">Terdengar: "${saidRaw}". Jawaban: <b>${s.answer}</b></span>`;
+            speakCorrection(`The correct answer is: ${s.answer.split('/')[0].trim()}`, 0.9);
+          }
         } else if (s.answers) {
           const ok = s.answers.some(a => said.includes(a.toLowerCase()));
-          fb.innerHTML = ok
-            ? `<span class="text-emerald-400">Benar! "${saidRaw}"</span>`
-            : `<span class="text-amber-300">Terdengar: "${saidRaw}". Contoh: <b>${s.answers.join(', ')}</b></span>`;
+          if (ok) {
+            fb.innerHTML = `<span class="text-emerald-400">Benar! "${saidRaw}"</span>`;
+          } else {
+            fb.innerHTML = `<span class="text-amber-300">Terdengar: "${saidRaw}". Contoh: <b>${s.answers.join(', ')}</b></span>`;
+            speakCorrection(`For example, you can say: ${s.answers[0]}`, 0.9);
+          }
         } else {
           fb.innerHTML = `<span class="text-emerald-400">Bagus! Terdengar: "${saidRaw}"</span>`;
         }
