@@ -983,6 +983,7 @@
         const l2List = MATERIALS.level2_dialog_text || [];
         const sc = l2List[l2Index % l2List.length];
         dialogHistory = [{ role: 'model', text: sc.opening }];
+        window.l2TurnCount = 1;
         const sampleReply = sc.sampleReply || (
           sc.id === 1 ? "Hi! Can I get an iced latte, medium size, please? How much is it?"
           : sc.id === 2 ? "A table for two, please. Could we see the menu?"
@@ -996,7 +997,7 @@
         box.innerHTML = `
           <div class="flex items-center justify-between text-xs">
             <span class="font-semibold text-sky-400">Jenjang 2 • ${sc.title}</span>
-            <span class="text-slate-400">Dialog ${(l2Index % l2List.length) + 1} / ${l2List.length}</span>
+            <span class="text-slate-400">Dialog ${(l2Index % l2List.length) + 1} / ${l2List.length} • <span id="l2-turn-badge" class="text-emerald-300 font-semibold">Giliran 1</span></span>
           </div>
           <p class="text-xs text-slate-400">Misi: ${sc.userGoal}</p>
           <div class="flex items-center gap-3 text-[11px] pb-1">
@@ -1219,7 +1220,7 @@
 
       const systemPrompt = blur
         ? 'You are a friendly English speaking partner for a B1-C1 learner. Keep replies natural, conversational, and brief (1-2 sentences). Ask one natural follow-up question.'
-        : 'You are a helpful English roleplay partner for an A2 learner. Keep the roleplay going naturally. Respond strictly in this exact format on one line: <your brief 1-2 sentence reply> ||| <one short natural example sentence the learner can say next>. Example: Sure! Hot or iced? ||| Iced, please. How much is it?';
+        : 'You are a helpful English roleplay partner for an A2 learner. Do NOT end the conversation early—keep asking natural follow-up questions to extend this scenario for at least 5 to 6 turns (about 2-3 sentences per turn). Only wrap up politely if the learner explicitly says goodbye or thank you. Respond strictly in this exact format on one line: <your 1-2 sentence reply with a natural follow-up question> ||| <one natural example sentence (8-14 words) the learner can say next>. Example: Sure! What size would you like, and would you like it hot or iced? ||| I would like a medium iced latte, please. How much is it?';
 
       try {
         const res = await fetch('/api/chat', {
@@ -1243,12 +1244,21 @@
         chat.innerHTML += `<div class="text-left"><div class="text-[10px] font-semibold text-sky-400 mb-0.5">🤖 AI (Partner)</div><span onclick="this.classList.add('revealed'); l5Peeked=true;" class="${blur ? 'blur-text cursor-pointer' : ''} inline-block px-3.5 py-2 rounded-2xl rounded-tl-sm bg-sky-900/60 border border-sky-500/40 text-sky-100">${reply}</span></div>`;
         chat.scrollTop = chat.scrollHeight;
 
+        if (!blur) {
+          window.l2TurnCount = (window.l2TurnCount || 1) + 1;
+          const turnBadge = document.getElementById('l2-turn-badge');
+          if (turnBadge) {
+            turnBadge.textContent = `Giliran ${window.l2TurnCount}`;
+          }
+        }
         const hintEl = document.getElementById('d-user-hint');
         if (!blur && hintEl) {
           if (nextHint) {
             hintEl.textContent = `"${nextHint}"`;
+          } else if ((window.l2TurnCount || 1) < 6) {
+            hintEl.textContent = '"Yes, that sounds great. Could you tell me more about it?"';
           } else {
-            hintEl.textContent = '"That sounds good! Thank you very much." (atau jawab bebas sesuai respons AI)';
+            hintEl.textContent = '"That sounds good! Thank you very much for your help."';
           }
         }
 
