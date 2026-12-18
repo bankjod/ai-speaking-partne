@@ -1,0 +1,7 @@
+{
+  "name": "ai-speaking-partner",
+  "private": true,
+  "devDependencies": {
+    "@vercel/node": "^3.0.0"
+  }
+}
