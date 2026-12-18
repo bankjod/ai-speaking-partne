@@ -980,10 +980,24 @@
           <div id="stage-fb" class="text-center text-sm min-h-[1.5rem]"></div>
         `;
       } else if (st === 'l2') {
-        const sc = MATERIALS.level2_dialog_text[l2Index % MATERIALS.level2_dialog_text.length];
+        const l2List = MATERIALS.level2_dialog_text || [];
+        const sc = l2List[l2Index % l2List.length];
         dialogHistory = [{ role: 'model', text: sc.opening }];
+        const sampleReply = sc.sampleReply || (
+          sc.id === 1 ? "Hi! Can I get an iced latte, medium size, please? How much is it?"
+          : sc.id === 2 ? "A table for two, please. Could we see the menu?"
+          : sc.id === 3 ? "Do you have this shirt in a larger size or another color?"
+          : sc.id === 4 ? "Excuse me, could you tell me the way to the nearest station?"
+          : sc.id === 5 ? "Good morning, Doctor. I've had a slight headache since yesterday."
+          : sc.id === 6 ? "Yes, I have a reservation under my name. What time is breakfast?"
+          : sc.id === 7 ? "I'm almost done with the report, just double-checking a few numbers."
+          : "Yes, I'm free this Saturday! Want to grab some coffee?"
+        );
         box.innerHTML = `
-          <div class="text-xs font-semibold text-sky-400">Jenjang 2 • ${sc.title}</div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-sky-400">Jenjang 2 • ${sc.title}</span>
+            <span class="text-slate-400">Dialog ${(l2Index % l2List.length) + 1} / ${l2List.length}</span>
+          </div>
           <p class="text-xs text-slate-400">Misi: ${sc.userGoal}</p>
           <div class="flex items-center gap-3 text-[11px] pb-1">
             <span class="inline-flex items-center gap-1.5 text-sky-300"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Aplikasi (AI)</span>
@@ -995,9 +1009,14 @@
               <span class="inline-block px-3.5 py-2 rounded-2xl rounded-tl-sm bg-sky-900/60 border border-sky-500/40 text-sky-100">${sc.opening}</span>
             </div>
           </div>
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200">
+            <span class="font-semibold text-emerald-400">Contoh teks untuk kamu baca/ucapkan:</span>
+            <p id="d-user-hint" class="mt-0.5 text-sm text-white font-medium">"${sampleReply}"</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
             <button id="d-mic-btn" onclick="startDialogVoice(false)" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition">🎤 Bicara</button>
-            <button onclick="advanceStageFromDialog(2)" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold">Selesai →</button>
+            <button onclick="nextDialogScenario(2)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-semibold">Dialog Berikutnya →</button>
+            <button onclick="advanceStageFromDialog(2)" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">Lanjut Jenjang 3</button>
           </div>
           <div id="d-mic-status" class="text-center text-xs text-emerald-400 min-h-[1rem]"></div>
         `;
@@ -1222,6 +1241,16 @@
         const status = document.getElementById('d-mic-status');
         if (status) status.textContent = '';
       }
+    }
+
+    function nextDialogScenario(lvl) {
+      dialogHistory = [];
+      if (lvl === 2) {
+        l2Index++;
+      } else {
+        l5Index++;
+      }
+      renderCurrentStage();
     }
 
     function advanceStageFromDialog(lvl) {
