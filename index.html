@@ -13,36 +13,36 @@
     @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
-<body class="bg-sky-50/40 text-slate-800 min-h-screen font-sans">
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
 
   <!-- ==================== LOGIN SCREEN (Phone Whitelist) ==================== -->
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-white border border-sky-100 p-6 sm:p-8 space-y-5 shadow-md shadow-sky-100/70 shadow-sky-100/80">
+    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 p-6 sm:p-8 space-y-5 shadow-2xl">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-teal-100 border border-teal-300 flex items-center justify-center text-teal-700 font-bold text-base">SP</div>
+        <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-bold text-base">SP</div>
         <div>
-          <h1 class="font-bold text-lg text-slate-900 leading-tight">AI Speaking Partner</h1>
+          <h1 class="font-bold text-lg text-white leading-tight">AI Speaking Partner</h1>
           <p class="text-xs text-slate-400">Latihan Speaking Voice-First (A1 → C1)</p>
         </div>
       </div>
 
       <div class="space-y-2">
-        <label for="login-phone" class="block text-xs font-medium text-slate-400">Masukkan Nomor WhatsApp Terdaftar</label>
+        <label for="login-phone" class="block text-xs font-medium text-slate-300">Masukkan Nomor WhatsApp Terdaftar</label>
         <input id="login-phone" type="tel" placeholder="Contoh: 081234567890 atau 6281234567890"
-          class="w-full bg-slate-50 border border-sky-200 focus:border-teal-500 focus:outline-none rounded-xl px-4 py-3 text-sm text-slate-900" />
-        <p id="login-error" class="text-xs text-rose-600 min-h-[1rem]"></p>
+          class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none rounded-xl px-4 py-3 text-sm text-white" />
+        <p id="login-error" class="text-xs text-rose-400 min-h-[1rem]"></p>
       </div>
 
       <button id="login-btn" onclick="handlePhoneLogin()"
-        class="w-full py-3 rounded-xl bg-teal-500 hover:bg-teal-600 text-white font-semibold text-sm transition">
+        class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
         Masuk ke Aplikasi
       </button>
 
-      <div class="pt-3 border-t border-sky-100 text-center space-y-1.5">
+      <div class="pt-3 border-t border-slate-800 text-center space-y-1.5">
         <p class="text-xs text-slate-400">Belum terdaftar atau butuh bantuan akses?</p>
         <a href="https://wa.me/628818369562?text=Halo%20Admin%2C%20saya%20ingin%20daftar%20akses%20AI%20Speaking%20Partner"
            target="_blank" rel="noopener"
-           class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-600 hover:text-teal-600 underline">
+           class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 underline">
           💬 Hubungi Admin WhatsApp (628818369562)
         </a>
       </div>
@@ -50,29 +50,29 @@
   </div>
 
   <!-- ==================== ADMIN PANEL (?admin=1) ==================== -->
-  <div id="admin-screen" class="hidden min-h-screen bg-sky-50/40 text-slate-800 p-4 sm:p-6">
+  <div id="admin-screen" class="hidden min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-6">
     <div class="max-w-4xl mx-auto space-y-5">
-      <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-sky-100">
+      <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-teal-100 border border-teal-300 flex items-center justify-center text-teal-700 font-bold">SP</div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-bold">SP</div>
           <div>
-            <h1 class="font-bold text-lg text-slate-900">Panel Admin — AI Speaking Partner</h1>
+            <h1 class="font-bold text-lg text-white">Panel Admin — AI Speaking Partner</h1>
             <p class="text-xs text-slate-400">Kelola akses nomor HP pembeli & pantau traffic user</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <a href="?" class="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs text-slate-700">← Buka Aplikasi</a>
-          <button onclick="adminLogout()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs text-rose-800">Keluar Admin</button>
+          <a href="?" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200">← Buka Aplikasi</a>
+          <button onclick="adminLogout()" class="px-3 py-1.5 rounded-lg bg-rose-900/50 hover:bg-rose-900 border border-rose-700/50 text-xs text-rose-200">Keluar Admin</button>
         </div>
       </header>
 
       <!-- Admin PIN Gate -->
-      <div id="admin-pin-gate" class="max-w-sm mx-auto mt-10 p-6 rounded-2xl bg-white border border-sky-100 space-y-4">
-        <h2 class="font-bold text-base text-slate-900">Verifikasi Admin</h2>
+      <div id="admin-pin-gate" class="max-w-sm mx-auto mt-10 p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+        <h2 class="font-bold text-base text-white">Verifikasi Admin</h2>
         <input id="admin-pin-input" type="password" placeholder="Masukkan PIN Admin"
-          class="w-full bg-slate-50 border border-sky-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900" />
-        <p id="admin-pin-error" class="text-xs text-rose-600 min-h-[1rem]"></p>
-        <button onclick="verifyAdminPin()" class="w-full py-2.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white font-semibold text-sm">
+          class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        <p id="admin-pin-error" class="text-xs text-rose-400 min-h-[1rem]"></p>
+        <button onclick="verifyAdminPin()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm">
           Masuk Panel Admin
         </button>
       </div>
@@ -80,50 +80,50 @@
       <!-- Admin Main Content -->
       <div id="admin-content" class="hidden space-y-5">
         <!-- Admin Tabs -->
-        <div class="flex gap-2 border-b border-sky-100 pb-3">
+        <div class="flex gap-2 border-b border-slate-800 pb-3">
           <button id="tab-phones-btn" onclick="switchAdminTab('phones')"
-            class="px-4 py-2 rounded-xl text-sm font-semibold bg-teal-500 text-white transition">
+            class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white transition">
             📱 Daftar No HP
           </button>
           <button id="tab-traffic-btn" onclick="switchAdminTab('traffic')"
-            class="px-4 py-2 rounded-xl text-sm font-semibold bg-sky-50 text-slate-400 hover:bg-sky-100 transition">
+            class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
             📊 Traffic User
           </button>
         </div>
 
         <!-- TAB 1: DAFTAR NO HP -->
         <div id="admin-tab-phones" class="space-y-4">
-          <div class="p-5 rounded-2xl bg-white border border-sky-100 space-y-3">
-            <h2 class="font-bold text-sm text-slate-900">Daftarkan Nomor HP Pembeli Baru</h2>
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+            <h2 class="font-bold text-sm text-white">Daftarkan Nomor HP Pembeli Baru</h2>
             <div class="grid sm:grid-cols-3 gap-3">
               <input id="admin-new-phone" type="tel" placeholder="0812... / 62812..."
-                class="bg-slate-50 border border-sky-200 rounded-xl px-3 py-2.5 text-sm text-slate-900" />
+                class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
               <input id="admin-new-note" type="text" placeholder="Nama / catatan (opsional)"
-                class="bg-slate-50 border border-sky-200 rounded-xl px-3 py-2.5 text-sm text-slate-900" />
+                class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
               <button onclick="adminAddPhone()"
-                class="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white font-semibold text-sm transition">
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
                 + Tambah Nomor
               </button>
             </div>
             <p id="admin-phone-msg" class="text-xs min-h-[1rem]"></p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-white border border-sky-100 space-y-3">
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="font-bold text-sm text-slate-900">Daftar Nomor Terdaftar (<span id="admin-phone-count">0</span>)</h2>
-              <button onclick="loadAdminPhones()" class="text-xs text-teal-600 hover:text-teal-600 underline">↺ Muat Ulang</button>
+              <h2 class="font-bold text-sm text-white">Daftar Nomor Terdaftar (<span id="admin-phone-count">0</span>)</h2>
+              <button onclick="loadAdminPhones()" class="text-xs text-emerald-400 hover:text-emerald-300 underline">↺ Muat Ulang</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr class="border-b border-sky-100 text-slate-400">
+                  <tr class="border-b border-slate-800 text-slate-400">
                     <th class="py-2 pr-3">No. HP</th>
                     <th class="py-2 pr-3">Catatan</th>
                     <th class="py-2 pr-3">Terdaftar</th>
                     <th class="py-2 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="admin-phones-tbody" class="divide-y divide-slate-200"></tbody>
+                <tbody id="admin-phones-tbody" class="divide-y divide-slate-800/70"></tbody>
               </table>
             </div>
           </div>
@@ -132,51 +132,51 @@
         <!-- TAB 2: TRAFFIC USER -->
         <div id="admin-tab-traffic" class="hidden space-y-4">
           <div class="grid sm:grid-cols-3 gap-3">
-            <div class="p-4 rounded-2xl bg-white border border-sky-100">
+            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
               <p class="text-xs text-slate-400">Total Aktivitas</p>
-              <p id="traffic-total-events" class="text-2xl font-bold text-teal-600 mt-1">0</p>
+              <p id="traffic-total-events" class="text-2xl font-bold text-emerald-400 mt-1">0</p>
             </div>
-            <div class="p-4 rounded-2xl bg-white border border-sky-100">
+            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
               <p class="text-xs text-slate-400">User Aktif (Unik)</p>
-              <p id="traffic-unique-users" class="text-2xl font-bold text-sky-600 mt-1">0</p>
+              <p id="traffic-unique-users" class="text-2xl font-bold text-sky-400 mt-1">0</p>
             </div>
-            <div class="p-4 rounded-2xl bg-white border border-sky-100">
+            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
               <p class="text-xs text-slate-400">Aktivitas Hari Ini</p>
-              <p id="traffic-today-events" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+              <p id="traffic-today-events" class="text-2xl font-bold text-amber-400 mt-1">0</p>
             </div>
           </div>
 
           <!-- Filter & Diagram Batang Traffic -->
-          <div class="p-5 rounded-2xl bg-white border border-sky-100 space-y-4">
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="font-bold text-sm text-slate-900">Grafik Aktivitas User</h2>
+              <h2 class="font-bold text-sm text-white">Grafik Aktivitas User</h2>
               <div class="flex flex-wrap gap-1.5 text-xs" id="traffic-filter-btns">
-                <button onclick="setTrafficPeriod('day')" data-period="day" class="px-2.5 py-1 rounded-lg bg-teal-500 text-white font-semibold transition">Hari</button>
-                <button onclick="setTrafficPeriod('week')" data-period="week" class="px-2.5 py-1 rounded-lg bg-sky-50 text-slate-400 hover:bg-sky-100 transition">Minggu</button>
-                <button onclick="setTrafficPeriod('month')" data-period="month" class="px-2.5 py-1 rounded-lg bg-sky-50 text-slate-400 hover:bg-sky-100 transition">Bulan</button>
-                <button onclick="setTrafficPeriod('year')" data-period="year" class="px-2.5 py-1 rounded-lg bg-sky-50 text-slate-400 hover:bg-sky-100 transition">Tahun</button>
-                <button onclick="setTrafficPeriod('all')" data-period="all" class="px-2.5 py-1 rounded-lg bg-sky-50 text-slate-400 hover:bg-sky-100 transition">Semua</button>
+                <button onclick="setTrafficPeriod('day')" data-period="day" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold transition">Hari</button>
+                <button onclick="setTrafficPeriod('week')" data-period="week" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Minggu</button>
+                <button onclick="setTrafficPeriod('month')" data-period="month" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Bulan</button>
+                <button onclick="setTrafficPeriod('year')" data-period="year" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Tahun</button>
+                <button onclick="setTrafficPeriod('all')" data-period="all" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Semua</button>
               </div>
             </div>
-            <div id="traffic-bar-chart" class="h-44 flex items-end gap-2 pt-6 pb-1 px-2 overflow-x-auto border-t border-sky-100"></div>
+            <div id="traffic-bar-chart" class="h-44 flex items-end gap-2 pt-6 pb-1 px-2 overflow-x-auto border-t border-slate-800/80"></div>
           </div>
 
-          <div class="p-5 rounded-2xl bg-white border border-sky-100 space-y-3">
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="font-bold text-sm text-slate-900">Log Traffic User Terbaru</h2>
-              <button onclick="loadAdminTraffic()" class="text-xs text-teal-600 hover:text-teal-600 underline">↺ Muat Ulang</button>
+              <h2 class="font-bold text-sm text-white">Log Traffic User Terbaru</h2>
+              <button onclick="loadAdminTraffic()" class="text-xs text-emerald-400 hover:text-emerald-300 underline">↺ Muat Ulang</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr class="border-b border-sky-100 text-slate-400">
+                  <tr class="border-b border-slate-800 text-slate-400">
                     <th class="py-2 pr-3">Waktu</th>
                     <th class="py-2 pr-3">No. HP</th>
                     <th class="py-2 pr-3">Aktivitas / Event</th>
                     <th class="py-2 pr-3">Jenjang</th>
                   </tr>
                 </thead>
-                <tbody id="admin-traffic-tbody" class="divide-y divide-slate-200"></tbody>
+                <tbody id="admin-traffic-tbody" class="divide-y divide-slate-800/70"></tbody>
               </table>
             </div>
           </div>
@@ -188,10 +188,10 @@
   <!-- ==================== MAIN APP SCREEN ==================== -->
   <div id="app-screen" class="hidden min-h-screen">
     <!-- Minimal Header -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-sky-100">
+    <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur border-b border-slate-800">
       <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-teal-100 border border-teal-300 flex items-center justify-center text-teal-700 font-bold text-sm">SP</div>
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-bold text-sm">SP</div>
           <div>
             <h1 class="font-bold text-base leading-tight">AI Speaking Partner</h1>
             <p class="text-xs text-slate-400" id="header-rank">Level 1 • Starter I (A1)</p>
@@ -199,12 +199,12 @@
         </div>
 
         <div class="flex items-center gap-2 text-xs">
-          <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-semibold" id="header-xp">0 XP</span>
-          <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-semibold" id="header-streak">🔥 0</span>
-          <button id="toggle-translation" onclick="toggleTranslation()" class="px-3 py-1 rounded-full bg-teal-500 hover:bg-teal-600 text-white font-semibold transition">
+          <span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-semibold" id="header-xp">0 XP</span>
+          <span class="px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-400/30 text-orange-300 font-semibold" id="header-streak">🔥 0</span>
+          <button id="toggle-translation" onclick="toggleTranslation()" class="px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">
             ID: ON
           </button>
-          <button onclick="handleUserLogout()" title="Keluar" class="px-2 py-1 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-slate-400 hover:text-slate-900">
+          <button onclick="handleUserLogout()" title="Keluar" class="px-2 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-400 hover:text-white">
             ↪
           </button>
         </div>
@@ -213,40 +213,40 @@
 
     <main class="max-w-3xl mx-auto px-4 py-6 space-y-5">
       <!-- Status, Motivation, Adaptive Schedule & Progressive Unlock Box -->
-      <section id="status-report-box" class="p-5 rounded-2xl bg-gradient-to-br from-white via-sky-50/40 to-teal-50/60 border border-sky-100 space-y-3">
+      <section id="status-report-box" class="p-5 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 border border-slate-800 space-y-3">
         <div class="flex items-start justify-between gap-3">
           <div class="space-y-1">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700" id="report-badge">Status Aktif</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300" id="report-badge">Status Aktif</span>
               <span class="text-xs text-slate-400" id="report-stage-label">Program Aktif: Tes Penempatan Awal</span>
             </div>
-            <h2 class="text-sm font-bold text-slate-900" id="report-headline">Siap mulai sesi hari ini?</h2>
-            <p class="text-xs text-slate-400 leading-relaxed" id="report-message">
+            <h2 class="text-sm font-bold text-white" id="report-headline">Siap mulai sesi hari ini?</h2>
+            <p class="text-xs text-slate-300 leading-relaxed" id="report-message">
               Target harianmu cukup 50 XP (sekitar 5–10 menit). Sistem akan mengatur materi secara otomatis sesuai progresmu.
             </p>
           </div>
           <div class="text-right shrink-0">
-            <div class="text-lg font-bold text-teal-600" id="report-today-xp">0/50</div>
+            <div class="text-lg font-bold text-emerald-400" id="report-today-xp">0/50</div>
             <div class="text-[11px] text-slate-400">XP Hari Ini</div>
           </div>
         </div>
 
         <!-- Progress Bar -->
-        <div class="w-full bg-sky-50 rounded-full h-2 overflow-hidden">
-          <div id="report-progress-bar" class="bg-teal-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+          <div id="report-progress-bar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
 
         <!-- Adaptive Commitment & Weekly Auto-Adjust Tracker -->
-        <div id="schedule-bar" class="pt-3 border-t border-sky-100 space-y-2.5 text-xs">
+        <div id="schedule-bar" class="pt-3 border-t border-slate-800/80 space-y-2.5 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-slate-400" id="schedule-status-text">Belum ada komitmen khusus. Mau diatur agar target mingguanmu tetap tercapai?</span>
-            <button onclick="openScheduleModal()" class="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-teal-700 font-medium transition">
+            <span class="text-slate-300" id="schedule-status-text">Belum ada komitmen khusus. Mau diatur agar target mingguanmu tetap tercapai?</span>
+            <button onclick="openScheduleModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-medium transition">
               Atur Komitmen & Jadwal
             </button>
           </div>
-          <div id="commitment-dashboard" class="hidden p-3 rounded-xl bg-white/40 border border-sky-100 space-y-2">
+          <div id="commitment-dashboard" class="hidden p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-              <span class="font-semibold text-slate-900" id="cmd-weekly-progress">Minggu ini: 0 / 250 XP</span>
+              <span class="font-semibold text-white" id="cmd-weekly-progress">Minggu ini: 0 / 250 XP</span>
               <span class="px-2 py-0.5 rounded-full font-semibold" id="cmd-adjust-badge">Sesuai Jadwal</span>
             </div>
             <div id="cmd-days-row" class="grid grid-cols-7 gap-1 text-center text-[10px]"></div>
@@ -255,29 +255,29 @@
         </div>
 
         <!-- Progressive Unlock Pills + Reset to Level 1 -->
-        <div class="pt-2 border-t border-sky-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-1.5" id="unlocked-stages-bar"></div>
-          <button onclick="resetToLevel1()" class="text-slate-400 hover:text-teal-600 underline transition">
+          <button onclick="resetToLevel1()" class="text-slate-400 hover:text-emerald-300 underline transition">
             ↺ Ulang dari Jenjang 1
           </button>
         </div>
       </section>
 
       <!-- Single Active Stage Card -->
-      <section id="stage-container" class="p-6 rounded-2xl bg-white border border-sky-100 space-y-5"></section>
+      <section id="stage-container" class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5"></section>
 
       <!-- Bonus XP Mini-Game & Lencana Terkumpul Boxes -->
       <section class="grid sm:grid-cols-2 gap-4">
-        <div class="p-5 rounded-2xl bg-white border border-sky-100 space-y-2.5">
-          <h3 class="font-bold text-sm text-slate-900">Bonus XP Mini-Game Hari Ini</h3>
-          <div class="w-full bg-sky-50 rounded-full h-2.5 overflow-hidden">
-            <div id="game-cap-bar" class="bg-teal-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+          <h3 class="font-bold text-sm text-white">Bonus XP Mini-Game Hari Ini</h3>
+          <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+            <div id="game-cap-bar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
-          <p class="text-xs text-teal-700" id="game-cap-label">0 / 3 ronde ber-XP terpakai hari ini</p>
+          <p class="text-xs text-emerald-300" id="game-cap-label">0 / 3 ronde ber-XP terpakai hari ini</p>
         </div>
 
-        <div class="p-5 rounded-2xl bg-white border border-sky-100 space-y-2.5">
-          <h3 class="font-bold text-sm text-slate-900">Lencana Terkumpul</h3>
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+          <h3 class="font-bold text-sm text-white">Lencana Terkumpul</h3>
           <div id="badges-list" class="flex flex-wrap gap-2 text-xs"></div>
         </div>
       </section>
@@ -285,16 +285,16 @@
   </div>
 
   <!-- Adaptive Schedule Modal -->
-  <div id="schedule-modal" class="fixed inset-0 z-50 hidden bg-white/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-white border border-sky-200 p-6 space-y-4">
+  <div id="schedule-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-6 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base">Atur Jadwal Sesuai Kesibukan</h3>
-        <button onclick="closeScheduleModal()" class="text-slate-400 hover:text-slate-900 text-sm">✕</button>
+        <button onclick="closeScheduleModal()" class="text-slate-400 hover:text-white text-sm">✕</button>
       </div>
       <div class="space-y-3 text-sm">
         <div>
           <label class="block text-xs text-slate-400 mb-1">Waktu paling luang dalam sehari:</label>
-          <select id="sch-time" class="w-full bg-sky-50 border border-sky-200 rounded-xl px-3 py-2">
+          <select id="sch-time" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2">
             <option value="Pagi (06.00 - 08.00)">Pagi (06.00 – 08.00)</option>
             <option value="Siang (12.00 - 13.30)">Siang (12.00 – 13.30)</option>
             <option value="Sore (16.30 - 18.00)">Sore (16.30 – 18.00)</option>
@@ -303,7 +303,7 @@
         </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">Durasi nyaman per sesi:</label>
-          <select id="sch-duration" class="w-full bg-sky-50 border border-sky-200 rounded-xl px-3 py-2">
+          <select id="sch-duration" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2">
             <option value="5">5 Menit (Ringan — 30 XP/hari)</option>
             <option value="10" selected>10 Menit (Standar — 50 XP/hari)</option>
             <option value="20">20 Menit (Fokus — 100 XP/hari)</option>
@@ -312,30 +312,30 @@
         <div>
           <label class="block text-xs text-slate-400 mb-1">Pilih hari komitmen (bisa lebih dari 1):</label>
           <div class="grid grid-cols-7 gap-1 text-xs" id="sch-weekdays">
-            <button type="button" data-day="1" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-teal-500 text-white font-semibold">Sen</button>
-            <button type="button" data-day="2" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-teal-500 text-white font-semibold">Sel</button>
-            <button type="button" data-day="3" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-teal-500 text-white font-semibold">Rab</button>
-            <button type="button" data-day="4" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-teal-500 text-white font-semibold">Kam</button>
-            <button type="button" data-day="5" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-teal-500 text-white font-semibold">Jum</button>
-            <button type="button" data-day="6" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-sky-50 text-slate-400 font-semibold">Sab</button>
-            <button type="button" data-day="0" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-sky-50 text-slate-400 font-semibold">Min</button>
+            <button type="button" data-day="1" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-emerald-600 text-white font-semibold">Sen</button>
+            <button type="button" data-day="2" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-emerald-600 text-white font-semibold">Sel</button>
+            <button type="button" data-day="3" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-emerald-600 text-white font-semibold">Rab</button>
+            <button type="button" data-day="4" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-emerald-600 text-white font-semibold">Kam</button>
+            <button type="button" data-day="5" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-emerald-600 text-white font-semibold">Jum</button>
+            <button type="button" data-day="6" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-slate-800 text-slate-400 font-semibold">Sab</button>
+            <button type="button" data-day="0" onclick="toggleCommitDay(this)" class="py-1.5 rounded-lg bg-slate-800 text-slate-400 font-semibold">Min</button>
           </div>
           <p class="text-[11px] text-slate-400 mt-1.5">Kalau kamu sempat melewatkan hari komitmen, target sisa hari minggu ini otomatis disesuaikan agar total mingguanmu tetap tercapai.</p>
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeScheduleModal()" class="px-4 py-2 rounded-xl bg-sky-50 text-sm">Batal</button>
-        <button onclick="saveSchedule()" class="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-sm font-semibold">Simpan Jadwal</button>
+        <button onclick="closeScheduleModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-sm">Batal</button>
+        <button onclick="saveSchedule()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold">Simpan Jadwal</button>
       </div>
     </div>
   </div>
 
   <!-- Smart Interlude Modal (Mini-Game) -->
-  <div id="game-modal" class="fixed inset-0 z-50 hidden bg-white/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-white border border-sky-200 p-6 space-y-4">
+  <div id="game-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700" id="gm-badge">Selingan 1 Menit</span>
-        <button onclick="closeGameModal()" class="text-slate-400 hover:text-slate-900 text-sm">✕</button>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300" id="gm-badge">Selingan 1 Menit</span>
+        <button onclick="closeGameModal()" class="text-slate-400 hover:text-white text-sm">✕</button>
       </div>
       <div id="gm-content" class="space-y-3"></div>
     </div>
@@ -481,11 +481,11 @@
       document.getElementById('admin-tab-phones').classList.toggle('hidden', !isPhones);
       document.getElementById('admin-tab-traffic').classList.toggle('hidden', isPhones);
       document.getElementById('tab-phones-btn').className = isPhones
-        ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-teal-500 text-white transition'
-        : 'px-4 py-2 rounded-xl text-sm font-semibold bg-sky-50 text-slate-400 hover:bg-sky-100 transition';
+        ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white transition'
+        : 'px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
       document.getElementById('tab-traffic-btn').className = !isPhones
-        ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-teal-500 text-white transition'
-        : 'px-4 py-2 rounded-xl text-sm font-semibold bg-sky-50 text-slate-400 hover:bg-sky-100 transition';
+        ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white transition'
+        : 'px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
       if (isPhones) loadAdminPhones();
       else loadAdminTraffic();
     }
@@ -507,17 +507,17 @@
 
       countEl.textContent = rows.length;
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-center text-slate-400">Belum ada nomor terdaftar.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-center text-slate-500">Belum ada nomor terdaftar.</td></tr>';
         return;
       }
 
       tbody.innerHTML = rows.map(r => `
         <tr>
-          <td class="py-2.5 pr-3 font-mono text-teal-700">${r.phone}</td>
-          <td class="py-2.5 pr-3 text-slate-400">${r.note || r.name || '-'}</td>
+          <td class="py-2.5 pr-3 font-mono text-emerald-300">${r.phone}</td>
+          <td class="py-2.5 pr-3 text-slate-300">${r.note || r.name || '-'}</td>
           <td class="py-2.5 pr-3 text-slate-400">${r.created_at ? new Date(r.created_at).toLocaleDateString('id-ID') : '-'}</td>
           <td class="py-2.5 text-right">
-            <button onclick="adminDeletePhone('${r.phone}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-200 text-rose-800 text-[11px]">Hapus</button>
+            <button onclick="adminDeletePhone('${r.phone}')" class="px-2.5 py-1 rounded-lg bg-rose-900/50 hover:bg-rose-800 text-rose-200 text-[11px]">Hapus</button>
           </td>
         </tr>
       `).join('');
@@ -530,7 +530,7 @@
       const phone = normalizePhone(raw);
 
       if (phone.length < 9) {
-        msg.className = 'text-xs text-rose-600';
+        msg.className = 'text-xs text-rose-400';
         msg.textContent = 'Nomor HP tidak valid.';
         return;
       }
@@ -539,7 +539,7 @@
       if (sb) {
         const { error } = await sb.from('allowed_phones').upsert([record], { onConflict: 'phone' });
         if (error) {
-          msg.className = 'text-xs text-rose-600';
+          msg.className = 'text-xs text-rose-400';
           msg.textContent = 'Gagal menyimpan: ' + error.message;
           return;
         }
@@ -551,7 +551,7 @@
 
       document.getElementById('admin-new-phone').value = '';
       document.getElementById('admin-new-note').value = '';
-      msg.className = 'text-xs text-teal-600';
+      msg.className = 'text-xs text-emerald-400';
       msg.textContent = `Nomor ${phone} berhasil didaftarkan.`;
       loadAdminPhones();
     }
@@ -575,8 +575,8 @@
       document.querySelectorAll('#traffic-filter-btns button').forEach(btn => {
         const active = btn.dataset.period === period;
         btn.className = active
-          ? 'px-2.5 py-1 rounded-lg bg-teal-500 text-white font-semibold transition'
-          : 'px-2.5 py-1 rounded-lg bg-sky-50 text-slate-400 hover:bg-sky-100 transition';
+          ? 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold transition'
+          : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
       });
       renderTrafficChart(cachedTrafficLogs, period);
     }
@@ -614,7 +614,7 @@
 
       const entries = Object.entries(buckets);
       if (!entries.length) {
-        chart.innerHTML = '<p class="w-full text-center text-xs text-slate-400 self-center">Belum ada data aktivitas pada periode ini.</p>';
+        chart.innerHTML = '<p class="w-full text-center text-xs text-slate-500 self-center">Belum ada data aktivitas pada periode ini.</p>';
         return;
       }
 
@@ -623,8 +623,8 @@
         const heightPct = Math.max(8, Math.round((count / maxVal) * 100));
         return `
           <div class="flex-1 min-w-[44px] h-full flex flex-col items-center justify-end gap-1.5 group">
-            <span class="text-[11px] font-bold text-teal-700">${count}</span>
-            <div class="w-full max-w-[38px] rounded-t-lg bg-teal-500 group-hover:bg-teal-600 transition-all" style="height: ${heightPct}%" title="${label}: ${count} aktivitas"></div>
+            <span class="text-[11px] font-bold text-emerald-300">${count}</span>
+            <div class="w-full max-w-[38px] rounded-t-lg bg-emerald-500/80 group-hover:bg-emerald-400 transition-all" style="height: ${heightPct}%" title="${label}: ${count} aktivitas"></div>
             <span class="text-[10px] text-slate-400 whitespace-nowrap">${label}</span>
           </div>
         `;
@@ -658,16 +658,16 @@
       renderTrafficChart(logs, currentTrafficPeriod);
 
       if (!logs.length) {
-        tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-center text-slate-400">Belum ada aktivitas user.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-center text-slate-500">Belum ada aktivitas user.</td></tr>';
         return;
       }
 
       tbody.innerHTML = logs.slice(0, 100).map(l => `
         <tr>
           <td class="py-2 pr-3 text-slate-400 whitespace-nowrap">${l.created_at ? new Date(l.created_at).toLocaleString('id-ID') : '-'}</td>
-          <td class="py-2 pr-3 font-mono text-teal-700">${l.phone || '-'}</td>
-          <td class="py-2 pr-3 text-slate-700">${l.event || '-'}</td>
-          <td class="py-2 pr-3 text-sky-700">${l.stage || '-'}</td>
+          <td class="py-2 pr-3 font-mono text-emerald-300">${l.phone || '-'}</td>
+          <td class="py-2 pr-3 text-slate-200">${l.event || '-'}</td>
+          <td class="py-2 pr-3 text-sky-300">${l.stage || '-'}</td>
         </tr>
       `).join('');
     }
@@ -813,7 +813,7 @@
     function showToast(msg) {
       const box = document.getElementById('toast-box');
       const el = document.createElement('div');
-      el.className = 'toast-enter px-4 py-2.5 rounded-xl bg-sky-50 border border-teal-300 text-sm text-slate-900 shadow-md shadow-sky-100/70';
+      el.className = 'toast-enter px-4 py-2.5 rounded-xl bg-slate-800 border border-emerald-500/40 text-sm text-white shadow-lg';
       el.textContent = msg;
       box.appendChild(el);
       setTimeout(() => el.remove(), 3500);
@@ -877,18 +877,18 @@
       const bar = document.getElementById('unlocked-stages-bar');
       if (!bar) return;
       const maxLvl = state.unlockedMaxLevel || 1;
-      let html = '<span class="text-slate-400 mr-1">Akses:</span>';
+      let html = '<span class="text-slate-500 mr-1">Akses:</span>';
       for (let i = 1; i <= 5; i++) {
         const unlocked = i <= maxLvl;
         const active = state.currentStage === 'l' + i;
         if (unlocked) {
           html += `<button onclick="goToStage('l${i}')" class="px-2 py-0.5 rounded-md font-semibold transition ${
             active
-              ? 'bg-teal-500 text-white'
-              : 'bg-sky-50 text-teal-700 hover:bg-sky-100 border border-sky-200'
+              ? 'bg-emerald-600 text-white'
+              : 'bg-slate-800 text-emerald-300 hover:bg-slate-700 border border-slate-700'
           }">${i}</button>`;
         } else {
-          html += `<span title="Terkunci" class="px-2 py-0.5 rounded-md bg-white border border-sky-100 text-slate-400">🔒 ${i}</span>`;
+          html += `<span title="Terkunci" class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-600">🔒 ${i}</span>`;
         }
       }
       bar.innerHTML = html;
@@ -923,8 +923,8 @@
       const btn = document.getElementById('toggle-translation');
       btn.textContent = `ID: ${state.translationOn ? 'ON' : 'OFF'}`;
       btn.className = state.translationOn
-        ? 'px-3 py-1 rounded-full bg-teal-500 hover:bg-teal-600 text-white font-semibold transition'
-        : 'px-3 py-1 rounded-full bg-sky-100 hover:bg-sky-200 text-slate-400 font-semibold transition';
+        ? 'px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition'
+        : 'px-3 py-1 rounded-full bg-slate-700 hover:bg-slate-600 text-slate-300 font-semibold transition';
 
       const goal = dailyGoalXp();
       document.getElementById('report-today-xp').textContent = `${state.todayXp}/${goal}`;
@@ -944,22 +944,22 @@
 
       if (state.todayXp >= goal) {
         badge.textContent = 'Target Tercapai';
-        badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-700';
+        badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
         headline.textContent = 'Mantap! Target harianmu hari ini sudah terpenuhi.';
         message.textContent = `Streak ${state.streak} hari aman terjaga. Kamu boleh istirahat atau lanjut sedikit lagi.`;
       } else if (daysInactive >= 2) {
         badge.textContent = 'Perlu Pemanasan';
-        badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700';
+        badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300';
         headline.textContent = `Sudah ${daysInactive} hari belum latihan, yuk mulai pelan-pelan lagi.`;
         message.textContent = 'Cukup 5 menit hari ini agar telinga dan lidahmu kembali terbiasa. Jadwal bisa disesuaikan di bawah.';
       } else if (state.todayXp > 0) {
         badge.textContent = 'Sedang Berjalan';
-        badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700';
+        badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300';
         headline.textContent = `Tinggal ${goal - state.todayXp} XP lagi untuk menuntaskan target hari ini!`;
         message.textContent = 'Progresmu bagus sekali. Selesaikan sesi di bawah untuk mengamankan streak harianmu.';
       } else {
         badge.textContent = 'Status Aktif';
-        badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700';
+        badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300';
         headline.textContent = 'Siap memulai sesi hari ini?';
         message.textContent = `Target hari ini cukup ${goal} XP agar progres menuju C1 tetap konsisten.`;
       }
@@ -968,7 +968,7 @@
       const cmdDash = document.getElementById('commitment-dashboard');
       if (state.schedule) {
         const cs = computeCommitmentStatus();
-        schText.innerHTML = `Komitmen aktif: <b class="text-slate-700">${state.schedule.time}</b> • ${state.schedule.duration} mnt/sesi (${cs.commitDays.length} hari/minggu)`;
+        schText.innerHTML = `Komitmen aktif: <b class="text-slate-200">${state.schedule.time}</b> • ${state.schedule.duration} mnt/sesi (${cs.commitDays.length} hari/minggu)`;
         if (cmdDash) {
           cmdDash.classList.remove('hidden');
           document.getElementById('cmd-weekly-progress').textContent = `Target Mingguan: ${cs.earnedThisWeek} / ${cs.weeklyTarget} XP`;
@@ -976,31 +976,31 @@
           const msgEl = document.getElementById('cmd-adjust-msg');
           if (cs.mode === 'complete') {
             badgeEl.textContent = 'Target Mingguan Tercapai 🎉';
-            badgeEl.className = 'px-2 py-0.5 rounded-full font-semibold bg-teal-100 text-teal-700';
-            msgEl.innerHTML = `<span class="text-teal-700">Luar biasa! Total komitmen minggu ini sudah terpenuhi penuh.</span>`;
+            badgeEl.className = 'px-2 py-0.5 rounded-full font-semibold bg-emerald-500/20 text-emerald-300';
+            msgEl.innerHTML = `<span class="text-emerald-300">Luar biasa! Total komitmen minggu ini sudah terpenuhi penuh.</span>`;
           } else if (cs.mode === 'catchup') {
             badgeEl.textContent = `Auto-Adjust: ${cs.adjustedTodayGoal} XP/hari`;
-            badgeEl.className = 'px-2 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-700';
-            msgEl.innerHTML = `<span class="text-amber-800">Ada ${cs.missedCount} hari komitmen yang terlewat. Target otomatis disesuaikan menjadi <b>${cs.adjustedTodayGoal} XP/hari</b> untuk ${cs.remainingCommitDays} hari tersisa agar target ${cs.weeklyTarget} XP minggu ini tetap tercapai.</span>`;
+            badgeEl.className = 'px-2 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300';
+            msgEl.innerHTML = `<span class="text-amber-200">Ada ${cs.missedCount} hari komitmen yang terlewat. Target otomatis disesuaikan menjadi <b>${cs.adjustedTodayGoal} XP/hari</b> untuk ${cs.remainingCommitDays} hari tersisa agar target ${cs.weeklyTarget} XP minggu ini tetap tercapai.</span>`;
           } else if (cs.mode === 'final-catchup') {
             badgeEl.textContent = `Kompensasi Akhir: ${cs.adjustedTodayGoal} XP`;
-            badgeEl.className = 'px-2 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-700';
-            msgEl.innerHTML = `<span class="text-rose-800">Hari komitmen minggu ini sudah habis, tapi kurang <b>${cs.remainingXp} XP</b> lagi. Kamu bisa kejar hari ini sebagai kompensasi!</span>`;
+            badgeEl.className = 'px-2 py-0.5 rounded-full font-semibold bg-rose-500/20 text-rose-300';
+            msgEl.innerHTML = `<span class="text-rose-200">Hari komitmen minggu ini sudah habis, tapi kurang <b>${cs.remainingXp} XP</b> lagi. Kamu bisa kejar hari ini sebagai kompensasi!</span>`;
           } else {
             badgeEl.textContent = 'Sesuai Jadwal';
-            badgeEl.className = 'px-2 py-0.5 rounded-full font-semibold bg-sky-100 text-sky-700';
-            msgEl.innerHTML = `<span class="text-slate-400">Pertahankan! Sisa target minggu ini <b>${cs.remainingXp} XP</b> (${cs.base} XP/hari komitmen).</span>`;
+            badgeEl.className = 'px-2 py-0.5 rounded-full font-semibold bg-sky-500/20 text-sky-300';
+            msgEl.innerHTML = `<span class="text-slate-300">Pertahankan! Sisa target minggu ini <b>${cs.remainingXp} XP</b> (${cs.base} XP/hari komitmen).</span>`;
           }
 
           const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
           document.getElementById('cmd-days-row').innerHTML = cs.dayDetails.map(x => {
-            let cls = 'bg-white border-sky-100 text-slate-400';
+            let cls = 'bg-slate-900 border-slate-800 text-slate-500';
             let icon = '·';
-            if (x.status === 'done') { cls = 'bg-teal-500/30 border-teal-300 text-teal-800'; icon = '✓'; }
-            else if (x.status === 'missed') { cls = 'bg-rose-50 border-rose-300 text-rose-800'; icon = '!'; }
-            else if (x.status === 'today') { cls = 'bg-sky-100 border-sky-400 text-sky-900'; icon = '●'; }
-            else if (x.status === 'upcoming') { cls = 'bg-sky-50 border-sky-200 text-slate-400'; icon = '○'; }
-            else if (x.status === 'bonus') { cls = 'bg-amber-100 border-amber-300 text-amber-800'; icon = '+'; }
+            if (x.status === 'done') { cls = 'bg-emerald-600/30 border-emerald-500/50 text-emerald-200'; icon = '✓'; }
+            else if (x.status === 'missed') { cls = 'bg-rose-900/40 border-rose-500/50 text-rose-200'; icon = '!'; }
+            else if (x.status === 'today') { cls = 'bg-sky-600/30 border-sky-400 text-sky-100'; icon = '●'; }
+            else if (x.status === 'upcoming') { cls = 'bg-slate-800 border-slate-700 text-slate-300'; icon = '○'; }
+            else if (x.status === 'bonus') { cls = 'bg-amber-500/20 border-amber-400/40 text-amber-200'; icon = '+'; }
             return `<div class="py-1.5 rounded-lg border ${cls}"><div class="font-semibold">${dayNames[x.dow]}</div><div class="text-xs leading-tight">${icon}</div></div>`;
           }).join('');
         }
@@ -1015,8 +1015,8 @@
 
       const bl = document.getElementById('badges-list');
       bl.innerHTML = state.badges.length
-        ? state.badges.map(b => `<span class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700">🏅 ${b}</span>`).join('')
-        : '<span class="text-slate-400">Belum ada lencana. Mulai latihan pertamamu!</span>';
+        ? state.badges.map(b => `<span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">🏅 ${b}</span>`).join('')
+        : '<span class="text-slate-500">Belum ada lencana. Mulai latihan pertamamu!</span>';
 
       renderUnlockedBar();
     }
@@ -1057,17 +1057,17 @@
           const unlockedList = Array.from({ length: rule.startLevel }, (_, i) => i + 1).join(', ');
           box.innerHTML = `
             <div class="text-center space-y-4 py-4">
-              <div class="text-xs font-semibold text-teal-600">PENEMPATAN SELESAI</div>
+              <div class="text-xs font-semibold text-emerald-400">PENEMPATAN SELESAI</div>
               <h3 class="text-xl font-bold">Skor Awal: ${ptScore} / ${qs.length}</h3>
-              <p class="text-sm text-slate-400">
+              <p class="text-sm text-slate-300">
                 Rekomendasi mulai: <b>${rule.label}</b><br/>
                 <span class="text-xs text-slate-400">Jenjang yang terbuka untukmu: <b>Jenjang ${unlockedList}</b></span>
               </p>
               <div class="flex flex-wrap justify-center gap-3 pt-1">
-                <button onclick="goToStage('l${rule.startLevel}')" class="px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white font-semibold text-sm">
+                <button onclick="goToStage('l${rule.startLevel}')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm">
                   Mulai Sesuai Hasil (Jenjang ${rule.startLevel}) →
                 </button>
-                <button onclick="goToStage('l1')" class="px-5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-slate-700 font-semibold text-sm">
+                <button onclick="goToStage('l1')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-sm">
                   Tetap Mulai dari Awal (Jenjang 1)
                 </button>
               </div>
@@ -1080,18 +1080,18 @@
         const isBlindQ = q.type === 'listening_blind';
         box.innerHTML = `
           <div class="flex items-center justify-between text-xs text-slate-400">
-            <span class="font-semibold text-teal-600">Tes Penempatan Awal (Voice-First)</span>
+            <span class="font-semibold text-emerald-400">Tes Penempatan Awal (Voice-First)</span>
             <span>Soal ${ptIndex + 1} / ${qs.length}</span>
           </div>
-          <div class="p-6 rounded-xl bg-slate-50 border border-sky-100 space-y-2 text-center">
-            <p class="text-xs uppercase tracking-wider text-sky-600 font-semibold">${q.type.replace('_', ' ')}</p>
-            <p class="text-lg font-bold text-slate-900">${isBlindQ ? q.question : (q.prompt || q.question)}</p>
-            ${q.context ? `<p class="text-xs text-teal-700">Konteks: ${q.context}</p>` : ''}
-            ${isBlindQ ? `<p class="text-xs text-amber-700">Dengarkan audio dulu, lalu jawab dengan suaramu.</p>` : ''}
+          <div class="p-6 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-center">
+            <p class="text-xs uppercase tracking-wider text-sky-400 font-semibold">${q.type.replace('_', ' ')}</p>
+            <p class="text-lg font-bold text-white">${isBlindQ ? q.question : (q.prompt || q.question)}</p>
+            ${q.context ? `<p class="text-xs text-emerald-300">Konteks: ${q.context}</p>` : ''}
+            ${isBlindQ ? `<p class="text-xs text-amber-300">Dengarkan audio dulu, lalu jawab dengan suaramu.</p>` : ''}
           </div>
           <div class="flex flex-wrap justify-center gap-3">
-            <button onclick="speakText('${audioText.replace(/'/g, "\'")}', 0.95)" class="px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sm">🔊 Dengar</button>
-            <button onclick="startPlacementVoice()" class="px-6 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white font-semibold text-sm">🎤 Jawab / Ucapkan</button>
+            <button onclick="speakText('${audioText.replace(/'/g, "\'")}', 0.95)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm">🔊 Dengar</button>
+            <button onclick="startPlacementVoice()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm">🎤 Jawab / Ucapkan</button>
           </div>
           <div id="stage-fb" class="text-center text-sm min-h-[1.5rem]"></div>
         `;
@@ -1099,17 +1099,17 @@
         const item = L1_ITEMS[l1Index % L1_ITEMS.length];
         box.innerHTML = `
           <div class="flex items-center justify-between text-xs text-slate-400">
-            <span class="font-semibold text-teal-600">${item.meta}</span>
+            <span class="font-semibold text-emerald-400">${item.meta}</span>
             <span>${(l1Index % L1_ITEMS.length) + 1} / ${L1_ITEMS.length}</span>
           </div>
-          <div class="p-7 rounded-xl bg-slate-50 border border-sky-100 text-center space-y-2">
-            <p class="text-2xl font-bold text-slate-900">${item.text}</p>
-            ${state.translationOn ? `<p class="text-sm text-teal-700">${item.translation || ''}</p>` : ''}
+          <div class="p-7 rounded-xl bg-slate-950 border border-slate-800 text-center space-y-2">
+            <p class="text-2xl font-bold text-white">${item.text}</p>
+            ${state.translationOn ? `<p class="text-sm text-emerald-300">${item.translation || ''}</p>` : ''}
           </div>
           <div class="flex flex-wrap justify-center gap-3">
-            <button onclick="speakText('${item.text.replace(/'/g, "\'")}', 0.9)" class="px-4 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sm">🔊 Dengar</button>
-            <button onclick="checkL1Speech()" class="px-5 py-2 rounded-xl bg-teal-500 hover:bg-teal-600 text-white font-semibold text-sm">🎤 Ucapkan</button>
-            <button onclick="nextL1()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm">Lanjut →</button>
+            <button onclick="speakText('${item.text.replace(/'/g, "\'")}', 0.9)" class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm">🔊 Dengar</button>
+            <button onclick="checkL1Speech()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm">🎤 Ucapkan</button>
+            <button onclick="nextL1()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm">Lanjut →</button>
           </div>
           <div id="stage-fb" class="text-center text-sm min-h-[1.5rem]"></div>
         `;
@@ -1122,33 +1122,33 @@
 
         box.innerHTML = `
           <div class="flex items-center justify-between text-xs">
-            <span class="font-semibold text-sky-600">Jenjang 2 • ${sc.title}</span>
-            <span class="text-slate-400">Dialog ${(l2Index % l2List.length) + 1} / ${l2List.length} • <span id="l2-turn-badge" class="text-teal-700 font-semibold">Giliran 1 / ${turns.length}</span></span>
+            <span class="font-semibold text-sky-400">Jenjang 2 • ${sc.title}</span>
+            <span class="text-slate-400">Dialog ${(l2Index % l2List.length) + 1} / ${l2List.length} • <span id="l2-turn-badge" class="text-emerald-300 font-semibold">Giliran 1 / ${turns.length}</span></span>
           </div>
           <p class="text-xs text-slate-400">Misi: ${sc.userGoal}</p>
           <div class="flex items-center gap-3 text-[11px] pb-1">
-            <span class="inline-flex items-center gap-1.5 text-sky-700"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Aplikasi (Partner)</span>
-            <span class="inline-flex items-center gap-1.5 text-teal-700"><span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span> Giliran Kamu (Baca / Ucapkan)</span>
+            <span class="inline-flex items-center gap-1.5 text-sky-300"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Aplikasi (Partner)</span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Giliran Kamu (Baca / Ucapkan)</span>
           </div>
-          <div id="d-chat" class="h-56 overflow-y-auto p-4 rounded-xl bg-slate-50 border border-sky-100 space-y-2.5 text-sm">
+          <div id="d-chat" class="h-56 overflow-y-auto p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5 text-sm">
             <div class="text-left">
-              <div class="text-[10px] font-semibold text-sky-600 mb-0.5">🤖 Partner</div>
-              <span class="inline-block px-3.5 py-2 rounded-2xl rounded-tl-sm bg-sky-100 border border-sky-300 text-sky-900">${firstTurn.ai}</span>
+              <div class="text-[10px] font-semibold text-sky-400 mb-0.5">🤖 Partner</div>
+              <span class="inline-block px-3.5 py-2 rounded-2xl rounded-tl-sm bg-sky-900/60 border border-sky-500/40 text-sky-100">${firstTurn.ai}</span>
             </div>
           </div>
-          <div class="p-3.5 rounded-xl bg-teal-50/80 border border-teal-300 text-xs text-teal-800 space-y-1.5">
+          <div class="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-xs text-emerald-200 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-semibold text-teal-600">Teks untuk kamu baca / ucapkan:</span>
-              <button onclick="speakCurrentL2User()" class="text-[11px] text-teal-700 hover:text-slate-900 underline">🔊 Contoh Suara</button>
+              <span class="font-semibold text-emerald-400">Teks untuk kamu baca / ucapkan:</span>
+              <button onclick="speakCurrentL2User()" class="text-[11px] text-emerald-300 hover:text-white underline">🔊 Contoh Suara</button>
             </div>
-            <p id="d-user-hint" class="text-sm text-slate-900 font-semibold">"${firstTurn.user}"</p>
+            <p id="d-user-hint" class="text-sm text-white font-semibold">"${firstTurn.user}"</p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-            <button id="d-mic-btn" onclick="startScriptedL2Voice()" class="px-6 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-sm font-semibold transition">🎤 Ucapkan</button>
-            <button onclick="nextDialogScenario(2)" class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-slate-700 text-sm font-semibold">Dialog Berikutnya →</button>
-            <button onclick="advanceStageFromDialog(2)" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold">Lanjut Jenjang 3</button>
+            <button id="d-mic-btn" onclick="startScriptedL2Voice()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition">🎤 Ucapkan</button>
+            <button onclick="nextDialogScenario(2)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-semibold">Dialog Berikutnya →</button>
+            <button onclick="advanceStageFromDialog(2)" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">Lanjut Jenjang 3</button>
           </div>
-          <div id="d-mic-status" class="text-center text-xs text-teal-600 min-h-[1rem]"></div>
+          <div id="d-mic-status" class="text-center text-xs text-emerald-400 min-h-[1rem]"></div>
         `;
         speakText(firstTurn.ai, 0.95);
       } else if (st === 'l3' || st === 'l4') {
@@ -1161,21 +1161,21 @@
         l4Peeked = false;
         box.innerHTML = `
           <div class="flex items-center justify-between text-xs">
-            <span class="font-semibold ${isBlind ? 'text-amber-600' : 'text-sky-600'}">${isBlind ? `Jenjang 4 • Blind Listening (${item.title || 'Wacana'})` : 'Jenjang 3 • Listening + Teks'}</span>
+            <span class="font-semibold ${isBlind ? 'text-amber-400' : 'text-indigo-400'}">${isBlind ? `Jenjang 4 • Blind Listening (${item.title || 'Wacana'})` : 'Jenjang 3 • Listening + Teks'}</span>
             <span class="text-slate-400">${idx + 1} / ${list.length}</span>
           </div>
-          <div class="p-5 rounded-xl bg-slate-50 border border-sky-100 space-y-2">
-            ${isBlind ? `<p class="text-xs text-amber-700">🎧 Dengarkan wacana yang dibacakan aplikasi, lalu jawab pertanyaannya di bawah.</p>` : ''}
+          <div class="p-5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+            ${isBlind ? `<p class="text-xs text-amber-300">🎧 Dengarkan wacana yang dibacakan aplikasi, lalu jawab pertanyaannya di bawah.</p>` : ''}
             <p id="listen-text" class="text-base leading-relaxed ${isBlind ? 'blur-text' : ''}">${item.text}</p>
-            ${!isBlind && state.translationOn ? `<p class="text-xs text-teal-700">${item.translation || ''}</p>` : ''}
-            ${isBlind ? `<button onclick="document.getElementById('listen-text').classList.add('revealed'); l4Peeked=true;" class="text-xs text-amber-700 underline">👁️ Intip Teks</button>` : ''}
-            <p class="text-sm font-semibold text-sky-700 pt-2">Q: ${item.question}</p>
+            ${!isBlind && state.translationOn ? `<p class="text-xs text-emerald-300">${item.translation || ''}</p>` : ''}
+            ${isBlind ? `<button onclick="document.getElementById('listen-text').classList.add('revealed'); l4Peeked=true;" class="text-xs text-amber-300 underline">👁️ Intip Teks</button>` : ''}
+            <p class="text-sm font-semibold text-sky-300 pt-2">Q: ${item.question}</p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-            <button onclick="speakText('${item.text.replace(/'/g, "\'")}', 0.85)" class="px-3.5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-medium">🔊 0.85x</button>
-            <button onclick="speakText('${item.text.replace(/'/g, "\'")}', 1.0)" class="px-3.5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-medium">🔊 1.0x</button>
-            <button id="listen-mic-btn" onclick="startListenVoice('${st}', '${item.answer.replace(/'/g, "\'")}')" class="px-6 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-sm font-semibold transition">🎤 Jawab (Mic)</button>
-            <button onclick="nextListen('${st}')" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold">Lanjut →</button>
+            <button onclick="speakText('${item.text.replace(/'/g, "\'")}', 0.85)" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium">🔊 0.85x</button>
+            <button onclick="speakText('${item.text.replace(/'/g, "\'")}', 1.0)" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium">🔊 1.0x</button>
+            <button id="listen-mic-btn" onclick="startListenVoice('${st}', '${item.answer.replace(/'/g, "\'")}')" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition">🎤 Jawab (Mic)</button>
+            <button onclick="nextListen('${st}')" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold">Lanjut →</button>
           </div>
           <div id="stage-fb" class="text-sm min-h-[1.25rem]"></div>
         `;
@@ -1188,16 +1188,16 @@
         dialogHistory = [{ role: 'model', text: opening }];
         l5Peeked = false;
         box.innerHTML = `
-          <div class="text-xs font-semibold text-rose-600">Jenjang 5 • Free Talk: ${sc.topic}</div>
+          <div class="text-xs font-semibold text-rose-400">Jenjang 5 • Free Talk: ${sc.topic}</div>
           <p class="text-xs text-slate-400">${sc.prompt}</p>
-          <div id="d-chat" class="h-56 overflow-y-auto p-4 rounded-xl bg-slate-50 border border-sky-100 space-y-2 text-sm">
-            <div class="text-left"><span onclick="this.classList.add('revealed'); l5Peeked=true;" class="blur-text cursor-pointer inline-block px-3 py-2 rounded-xl bg-sky-50 text-slate-800">${opening}</span></div>
+          <div id="d-chat" class="h-56 overflow-y-auto p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-sm">
+            <div class="text-left"><span onclick="this.classList.add('revealed'); l5Peeked=true;" class="blur-text cursor-pointer inline-block px-3 py-2 rounded-xl bg-slate-800 text-slate-100">${opening}</span></div>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <button id="d-mic-btn" onclick="startDialogVoice(true)" class="px-6 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-sm font-semibold transition">🎤 Bicara</button>
-            <button onclick="advanceStageFromDialog(5)" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold">Selesai →</button>
+            <button id="d-mic-btn" onclick="startDialogVoice(true)" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition">🎤 Bicara</button>
+            <button onclick="advanceStageFromDialog(5)" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold">Selesai →</button>
           </div>
-          <div id="d-mic-status" class="text-center text-xs text-teal-600 min-h-[1rem]"></div>
+          <div id="d-mic-status" class="text-center text-xs text-emerald-400 min-h-[1rem]"></div>
         `;
         speakText(opening, 1.0);
       }
@@ -1233,9 +1233,9 @@
 
         if (passed) {
           ptScore++;
-          fb.innerHTML = `<span class="text-teal-600">Mantap! Terdengar: "${said}"</span>`;
+          fb.innerHTML = `<span class="text-emerald-400">Mantap! Terdengar: "${said}"</span>`;
         } else {
-          fb.innerHTML = `<span class="text-amber-700">Terdengar: "${said}". Lanjut ke soal berikutnya ya.</span>`;
+          fb.innerHTML = `<span class="text-amber-300">Terdengar: "${said}". Lanjut ke soal berikutnya ya.</span>`;
         }
         setTimeout(() => {
           ptIndex++;
@@ -1278,9 +1278,9 @@
         if (score >= 70) {
           state.stats.repeatDone++;
           addXP(score >= 90 ? 15 : 10, 'Repeating', { badge: state.stats.repeatDone === 1 ? 'First Voice' : null });
-          fb.innerHTML = `<span class="text-teal-600">Bagus (${score}%)! "${said}"</span>`;
+          fb.innerHTML = `<span class="text-emerald-400">Bagus (${score}%)! "${said}"</span>`;
         } else {
-          fb.innerHTML = `<span class="text-amber-700">Skor ${score}%. Terdengar: "${said}". Dengarkan contoh yang benar, lalu coba lagi ya.</span>`;
+          fb.innerHTML = `<span class="text-amber-300">Skor ${score}%. Terdengar: "${said}". Dengarkan contoh yang benar, lalu coba lagi ya.</span>`;
           speakCorrection(`Try saying it like this: ${item.text}`, 0.88);
         }
       };
@@ -1327,7 +1327,7 @@
 
       if (micBtn) {
         micBtn.textContent = '🔴 Mendengarkan...';
-        micBtn.className = 'px-6 py-2.5 rounded-xl bg-rose-500 text-white text-sm font-semibold animate-pulse';
+        micBtn.className = 'px-6 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold animate-pulse';
       }
       if (status) status.textContent = 'Silakan baca kalimat di kotak hijau...';
 
@@ -1340,15 +1340,15 @@
 
         const chat = document.getElementById('d-chat');
         if (score >= 65) {
-          chat.innerHTML += `<div class="text-right"><div class="text-[10px] font-semibold text-teal-600 mb-0.5">🎤 Kamu (${score}%)</div><span class="inline-block px-3.5 py-2 rounded-2xl rounded-tr-sm bg-teal-500 border border-teal-300 text-slate-900">${saidRaw}</span></div>`;
+          chat.innerHTML += `<div class="text-right"><div class="text-[10px] font-semibold text-emerald-400 mb-0.5">🎤 Kamu (${score}%)</div><span class="inline-block px-3.5 py-2 rounded-2xl rounded-tr-sm bg-emerald-600 border border-emerald-400/40 text-white">${saidRaw}</span></div>`;
           chat.scrollTop = chat.scrollHeight;
-          if (status) status.innerHTML = `<span class="text-teal-600">Bagus (${score}%)!</span>`;
+          if (status) status.innerHTML = `<span class="text-emerald-400">Bagus (${score}%)!</span>`;
 
           window.l2TurnIdx = idx + 1;
           if (window.l2TurnIdx < turns.length) {
             const nextTurn = turns[window.l2TurnIdx];
             setTimeout(() => {
-              chat.innerHTML += `<div class="text-left"><div class="text-[10px] font-semibold text-sky-600 mb-0.5">🤖 Partner</div><span class="inline-block px-3.5 py-2 rounded-2xl rounded-tl-sm bg-sky-100 border border-sky-300 text-sky-900">${nextTurn.ai}</span></div>`;
+              chat.innerHTML += `<div class="text-left"><div class="text-[10px] font-semibold text-sky-400 mb-0.5">🤖 Partner</div><span class="inline-block px-3.5 py-2 rounded-2xl rounded-tl-sm bg-sky-900/60 border border-sky-500/40 text-sky-100">${nextTurn.ai}</span></div>`;
               chat.scrollTop = chat.scrollHeight;
               const hintEl = document.getElementById('d-user-hint');
               if (hintEl) hintEl.textContent = `"${nextTurn.user}"`;
@@ -1362,7 +1362,7 @@
             if (hintEl) hintEl.textContent = '🎉 Skenario selesai! Klik "Dialog Berikutnya →" atau "Lanjut Jenjang 3".';
           }
         } else {
-          if (status) status.innerHTML = `<span class="text-amber-700">Skor ${score}%. Terdengar: "${saidRaw}". Dengarkan contoh yang benar, lalu coba lagi ya.</span>`;
+          if (status) status.innerHTML = `<span class="text-amber-300">Skor ${score}%. Terdengar: "${saidRaw}". Dengarkan contoh yang benar, lalu coba lagi ya.</span>`;
           speakCorrection(`Try saying it like this: ${turn.user}`, 0.88);
         }
       };
@@ -1374,7 +1374,7 @@
       rec.onend = () => {
         if (micBtn) {
           micBtn.textContent = '🎤 Ucapkan';
-          micBtn.className = 'px-6 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-sm font-semibold transition';
+          micBtn.className = 'px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition';
         }
       };
 
@@ -1397,7 +1397,7 @@
 
       if (micBtn) {
         micBtn.textContent = '🔴 Mendengarkan...';
-        micBtn.className = 'px-6 py-2.5 rounded-xl bg-rose-500 text-white text-sm font-semibold animate-pulse';
+        micBtn.className = 'px-6 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold animate-pulse';
       }
       if (status) status.textContent = 'Silakan bicara sekarang...';
 
@@ -1414,7 +1414,7 @@
       rec.onend = () => {
         if (micBtn) {
           micBtn.textContent = '🎤 Bicara';
-          micBtn.className = 'px-6 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-sm font-semibold transition';
+          micBtn.className = 'px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition';
         }
       };
 
@@ -1486,7 +1486,7 @@
       if (micBtn) micBtn.disabled = true;
 
       const chat = document.getElementById('d-chat');
-      chat.innerHTML += `<div class="text-right"><div class="text-[10px] font-semibold text-teal-600 mb-0.5">🎤 Kamu</div><span class="inline-block px-3.5 py-2 rounded-2xl rounded-tr-sm bg-teal-500 border border-teal-300 text-slate-900">${txt}</span></div>`;
+      chat.innerHTML += `<div class="text-right"><div class="text-[10px] font-semibold text-emerald-400 mb-0.5">🎤 Kamu</div><span class="inline-block px-3.5 py-2 rounded-2xl rounded-tr-sm bg-emerald-600 border border-emerald-400/40 text-white">${txt}</span></div>`;
       chat.scrollTop = chat.scrollHeight;
 
       dialogHistory.push({ role: 'user', text: txt });
@@ -1514,7 +1514,7 @@
 
         dialogHistory.push({ role: 'model', text: reply });
 
-        chat.innerHTML += `<div class="text-left"><div class="text-[10px] font-semibold text-sky-600 mb-0.5">🤖 AI (Partner)</div><span onclick="this.classList.add('revealed'); l5Peeked=true;" class="${blur ? 'blur-text cursor-pointer' : ''} inline-block px-3.5 py-2 rounded-2xl rounded-tl-sm bg-sky-100 border border-sky-300 text-sky-900">${reply}</span></div>`;
+        chat.innerHTML += `<div class="text-left"><div class="text-[10px] font-semibold text-sky-400 mb-0.5">🤖 AI (Partner)</div><span onclick="this.classList.add('revealed'); l5Peeked=true;" class="${blur ? 'blur-text cursor-pointer' : ''} inline-block px-3.5 py-2 rounded-2xl rounded-tl-sm bg-sky-900/60 border border-sky-500/40 text-sky-100">${reply}</span></div>`;
         chat.scrollTop = chat.scrollHeight;
 
         if (!blur) {
@@ -1538,7 +1538,7 @@
 
         speakText(reply, 1.0);
       } catch (e) {
-        chat.innerHTML += `<div class="text-left"><span class="inline-block px-3 py-2 rounded-xl bg-rose-100 text-rose-800 text-xs">Koneksi ke AI sedang sibuk, coba bicara ulang ya.</span></div>`;
+        chat.innerHTML += `<div class="text-left"><span class="inline-block px-3 py-2 rounded-xl bg-rose-900/60 text-rose-200 text-xs">Koneksi ke AI sedang sibuk, coba bicara ulang ya.</span></div>`;
       } finally {
         if (micBtn) micBtn.disabled = false;
         const status = document.getElementById('d-mic-status');
@@ -1580,7 +1580,7 @@
       const micBtn = document.getElementById('listen-mic-btn');
 
       if (!SR) {
-        if (fb) fb.innerHTML = '<span class="text-amber-700">Gunakan Google Chrome untuk mengaktifkan mikrofon.</span>';
+        if (fb) fb.innerHTML = '<span class="text-amber-300">Gunakan Google Chrome untuk mengaktifkan mikrofon.</span>';
         return;
       }
 
@@ -1590,9 +1590,9 @@
 
       if (micBtn) {
         micBtn.textContent = '🔴 Mendengarkan...';
-        micBtn.className = 'px-6 py-2.5 rounded-xl bg-rose-500 text-white text-sm font-semibold animate-pulse';
+        micBtn.className = 'px-6 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold animate-pulse';
       }
-      if (fb) fb.innerHTML = '<span class="text-teal-700">Silakan ucapkan jawabanmu...</span>';
+      if (fb) fb.innerHTML = '<span class="text-emerald-300">Silakan ucapkan jawabanmu...</span>';
 
       rec.onresult = (e) => {
         const transcript = e.results[0][0].transcript.trim();
@@ -1600,13 +1600,13 @@
       };
 
       rec.onerror = () => {
-        if (fb) fb.innerHTML = '<span class="text-rose-700">Suara belum tertangkap, silakan coba lagi.</span>';
+        if (fb) fb.innerHTML = '<span class="text-rose-300">Suara belum tertangkap, silakan coba lagi.</span>';
       };
 
       rec.onend = () => {
         if (micBtn) {
           micBtn.textContent = '🎤 Jawab (Mic)';
-          micBtn.className = 'px-6 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-sm font-semibold transition';
+          micBtn.className = 'px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition';
         }
       };
 
@@ -1624,9 +1624,9 @@
           if (!l4Peeked) state.stats.blindCorrectNoPeek++;
           addXP(l4Peeked ? 15 : 35, 'Blind Listening', { badge: state.stats.blindCorrectNoPeek >= 5 ? 'Good Ears' : null });
         }
-        fb.innerHTML = `<span class="text-teal-600">Benar! Terdengar: "${spokenRaw}" (Kunci inti: "${key}")</span>`;
+        fb.innerHTML = `<span class="text-emerald-400">Benar! Terdengar: "${spokenRaw}" (Kunci inti: "${key}")</span>`;
       } else {
-        fb.innerHTML = `<span class="text-amber-700">Belum pas. Terdengar: "${spokenRaw}". Kunci inti: "${key}"</span>`;
+        fb.innerHTML = `<span class="text-amber-300">Belum pas. Terdengar: "${spokenRaw}". Kunci inti: "${key}"</span>`;
         speakCorrection(`The key answer is: ${key.split('/')[0].trim()}`, 0.9);
       }
     }
@@ -1666,18 +1666,18 @@
     function openScheduleModal() { document.getElementById('schedule-modal').classList.remove('hidden'); }
     function closeScheduleModal() { document.getElementById('schedule-modal').classList.add('hidden'); }
     function toggleCommitDay(btn) {
-      const isSelected = btn.classList.contains('bg-teal-500');
+      const isSelected = btn.classList.contains('bg-emerald-600');
       if (isSelected) {
-        btn.classList.remove('bg-teal-500', 'text-slate-900');
-        btn.classList.add('bg-sky-50', 'text-slate-400');
+        btn.classList.remove('bg-emerald-600', 'text-white');
+        btn.classList.add('bg-slate-800', 'text-slate-400');
       } else {
-        btn.classList.remove('bg-sky-50', 'text-slate-400');
-        btn.classList.add('bg-teal-500', 'text-slate-900');
+        btn.classList.remove('bg-slate-800', 'text-slate-400');
+        btn.classList.add('bg-emerald-600', 'text-white');
       }
     }
 
     function saveSchedule() {
-      const selectedBtns = Array.from(document.querySelectorAll('#sch-weekdays button.bg-teal-500'));
+      const selectedBtns = Array.from(document.querySelectorAll('#sch-weekdays button.bg-emerald-600'));
       const commitDays = selectedBtns.map(b => parseInt(b.dataset.day, 10));
       if (!commitDays.length) {
         showToast('Pilih minimal 1 hari komitmen.');
@@ -1714,8 +1714,8 @@
         <h3 class="text-lg font-bold">${currentGame.title}</h3>
         <p class="text-sm text-slate-400">${currentGame.description}</p>
         <div class="flex gap-2 pt-2">
-          <button onclick="gameSampleIndex=0; renderGameRound();" class="flex-1 px-4 py-2 rounded-xl bg-teal-500 text-white font-semibold text-sm">Main</button>
-          <button onclick="closeGameModal()" class="px-4 py-2 rounded-xl bg-sky-50 text-slate-400 text-sm">Lewati</button>
+          <button onclick="gameSampleIndex=0; renderGameRound();" class="flex-1 px-4 py-2 rounded-xl bg-emerald-600 text-white font-semibold text-sm">Main</button>
+          <button onclick="closeGameModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm">Lewati</button>
         </div>
       `;
       document.getElementById('game-modal').classList.remove('hidden');
@@ -1737,7 +1737,7 @@
       if (!timerEl) return;
       let timeLeft = 5;
       timerEl.textContent = `⏱️ ${timeLeft} detik`;
-      timerEl.className = 'text-xs font-bold text-amber-700 text-center';
+      timerEl.className = 'text-xs font-bold text-amber-300 text-center';
       gameTimerId = setInterval(() => {
         timeLeft--;
         const el = document.getElementById('gm-timer');
@@ -1747,11 +1747,11 @@
         }
         if (timeLeft > 0) {
           el.textContent = `⏱️ ${timeLeft} detik`;
-          if (timeLeft <= 2) el.className = 'text-xs font-bold text-rose-600 text-center animate-pulse';
+          if (timeLeft <= 2) el.className = 'text-xs font-bold text-rose-400 text-center animate-pulse';
         } else {
           stopGameTimer();
           el.textContent = '⏰ Waktu habis! Tetap boleh coba atau lanjut soal berikutnya.';
-          el.className = 'text-xs font-bold text-rose-600 text-center';
+          el.className = 'text-xs font-bold text-rose-400 text-center';
         }
       }, 1000);
     }
@@ -1784,16 +1784,16 @@
           <h3 class="font-bold">${currentGame.title}</h3>
           <span class="text-xs text-slate-400">${(gameSampleIndex % samples.length) + 1} / ${samples.length}</span>
         </div>
-        <p class="p-3.5 rounded-xl bg-slate-50 border border-sky-100 text-sm text-center">${prompt}</p>
-        ${currentGame.id.startsWith('fast_response') ? '<div id="gm-timer" class="text-xs font-bold text-amber-700 text-center">⏱️ 5 detik</div>' : ''}
+        <p class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-center">${prompt}</p>
+        ${currentGame.id.startsWith('fast_response') ? '<div id="gm-timer" class="text-xs font-bold text-amber-300 text-center">⏱️ 5 detik</div>' : ''}
         <div class="flex flex-wrap gap-2 justify-center">
-          <button onclick="speakText('${audioText.replace(/'/g, "\'")}', 0.9)" class="px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sm">🔊 Dengar</button>
-          <button id="gm-mic-btn" onclick="startGameVoice()" class="flex-1 min-w-[140px] px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-600 text-white font-semibold text-sm transition">🎤 ${currentGame.id.startsWith('spelling_bee') ? 'Eja (Mic)' : 'Jawab (Mic)'}</button>
+          <button onclick="speakText('${audioText.replace(/'/g, "\'")}', 0.9)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm">🔊 Dengar</button>
+          <button id="gm-mic-btn" onclick="startGameVoice()" class="flex-1 min-w-[140px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">🎤 ${currentGame.id.startsWith('spelling_bee') ? 'Eja (Mic)' : 'Jawab (Mic)'}</button>
         </div>
         <div id="gm-fb" class="text-center text-xs min-h-[1.25rem]"></div>
         <div class="flex gap-2 pt-1">
-          <button onclick="gameSampleIndex++; renderGameRound();" class="flex-1 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-slate-700 text-xs font-semibold">Soal Berikutnya →</button>
-          <button onclick="finishGameRound()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-semibold text-xs">Selesai Ronde</button>
+          <button onclick="gameSampleIndex++; renderGameRound();" class="flex-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">Soal Berikutnya →</button>
+          <button onclick="finishGameRound()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs">Selesai Ronde</button>
         </div>
       `;
       speakText(audioText, 0.9);
@@ -1819,9 +1819,9 @@
 
       if (micBtn) {
         micBtn.textContent = '🔴 Mendengarkan...';
-        micBtn.className = 'flex-1 min-w-[140px] px-4 py-2 rounded-xl bg-rose-500 text-white font-semibold text-sm animate-pulse';
+        micBtn.className = 'flex-1 min-w-[140px] px-4 py-2 rounded-xl bg-rose-600 text-white font-semibold text-sm animate-pulse';
       }
-      if (fb) fb.innerHTML = '<span class="text-teal-700">Silakan bicara sekarang...</span>';
+      if (fb) fb.innerHTML = '<span class="text-emerald-300">Silakan bicara sekarang...</span>';
 
       rec.onresult = (e) => {
         const saidRaw = e.results[0][0].transcript.trim();
@@ -1833,51 +1833,51 @@
           const lettersOnly = said.replace(/[^a-z]/g, '');
           const targetWord = (s.word || '').toLowerCase();
           if (lettersOnly === targetWord || said.replace(/[^a-z]/g, '').includes(targetWord)) {
-            fb.innerHTML = `<span class="text-teal-600">Mantap! Ejaan benar: <b>${s.spelling}</b> (Terdengar: "${saidRaw}")</span>`;
+            fb.innerHTML = `<span class="text-emerald-400">Mantap! Ejaan benar: <b>${s.spelling}</b> (Terdengar: "${saidRaw}")</span>`;
           } else {
-            fb.innerHTML = `<span class="text-amber-700">Terdengar: "${saidRaw}". Ejaan benar: <b>${s.spelling}</b></span>`;
+            fb.innerHTML = `<span class="text-amber-300">Terdengar: "${saidRaw}". Ejaan benar: <b>${s.spelling}</b></span>`;
             const spokenSpelling = (s.spelling || '').split('-').join(', ');
             speakCorrection(`Not quite. The correct spelling is: ${spokenSpelling}`, 0.85);
           }
         } else if (s.answer) {
           const ok = said.includes(s.answer.toLowerCase().split('/')[0].trim());
           if (ok) {
-            fb.innerHTML = `<span class="text-teal-600">Benar! "${saidRaw}"</span>`;
+            fb.innerHTML = `<span class="text-emerald-400">Benar! "${saidRaw}"</span>`;
           } else {
-            fb.innerHTML = `<span class="text-amber-700">Terdengar: "${saidRaw}". Jawaban: <b>${s.answer}</b></span>`;
+            fb.innerHTML = `<span class="text-amber-300">Terdengar: "${saidRaw}". Jawaban: <b>${s.answer}</b></span>`;
             speakCorrection(`The correct answer is: ${s.answer.split('/')[0].trim()}`, 0.9);
           }
         } else if (s.answers) {
           const ok = s.answers.some(a => said.includes(a.toLowerCase()));
           if (ok) {
-            fb.innerHTML = `<span class="text-teal-600">Benar! "${saidRaw}"</span>`;
+            fb.innerHTML = `<span class="text-emerald-400">Benar! "${saidRaw}"</span>`;
           } else {
-            fb.innerHTML = `<span class="text-amber-700">Terdengar: "${saidRaw}". Contoh: <b>${s.answers.join(', ')}</b></span>`;
+            fb.innerHTML = `<span class="text-amber-300">Terdengar: "${saidRaw}". Contoh: <b>${s.answers.join(', ')}</b></span>`;
             speakCorrection(`For example, you can say: ${s.answers[0]}`, 0.9);
           }
         } else if (currentGame.id.startsWith('fast_response') && Array.isArray(s.keywords)) {
           stopGameTimer();
           const matched = s.keywords.some(k => said.includes(k.toLowerCase()));
           if (matched) {
-            fb.innerHTML = `<span class="text-teal-600">Mantap & nyambung! "${saidRaw}"</span>`;
+            fb.innerHTML = `<span class="text-emerald-400">Mantap & nyambung! "${saidRaw}"</span>`;
           } else {
-            fb.innerHTML = `<span class="text-amber-700">Kurang nyambung dengan situasi. Terdengar: "${saidRaw}". Contoh balasan: <b>${s.sampleReply}</b></span>`;
+            fb.innerHTML = `<span class="text-amber-300">Kurang nyambung dengan situasi. Terdengar: "${saidRaw}". Contoh balasan: <b>${s.sampleReply}</b></span>`;
             speakCorrection(`A better reply is: ${s.sampleReply.split('/')[0].trim()}`, 0.9);
           }
         } else {
           stopGameTimer();
-          fb.innerHTML = `<span class="text-teal-600">Bagus! Terdengar: "${saidRaw}"</span>`;
+          fb.innerHTML = `<span class="text-emerald-400">Bagus! Terdengar: "${saidRaw}"</span>`;
         }
       };
 
       rec.onerror = () => {
-        if (fb) fb.innerHTML = '<span class="text-rose-700">Suara belum tertangkap, silakan coba lagi.</span>';
+        if (fb) fb.innerHTML = '<span class="text-rose-300">Suara belum tertangkap, silakan coba lagi.</span>';
       };
 
       rec.onend = () => {
         if (micBtn) {
           micBtn.textContent = currentGame.id.startsWith('spelling_bee') ? '🎤 Eja (Mic)' : '🎤 Jawab (Mic)';
-          micBtn.className = 'flex-1 min-w-[140px] px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-600 text-white font-semibold text-sm transition';
+          micBtn.className = 'flex-1 min-w-[140px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition';
         }
       };
 
