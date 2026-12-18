@@ -117,7 +117,7 @@
               <table class="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr class="border-b border-slate-800 text-slate-400">
-                    <th class="py-2 pr-3">No. HP</th>
+                    <th class="py-2 pr-3">Nama User</th>
                     <th class="py-2 pr-3">Catatan</th>
                     <th class="py-2 pr-3">Terdaftar</th>
                     <th class="py-2 text-right">Aksi</th>
@@ -634,16 +634,32 @@
     async function loadAdminTraffic() {
       const tbody = document.getElementById('admin-traffic-tbody');
       let logs = [];
+      let phoneRows = [];
       if (sb) {
-        const { data, error } = await sb
-          .from('sp_traffic_logs')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(500);
-        if (!error && Array.isArray(data)) logs = data;
+        const [{ data: logData, error: logErr }, { data: pData, error: pErr }] = await Promise.all([
+          sb.from('sp_traffic_logs').select('*').order('created_at', { ascending: false }).limit(500),
+          sb.from('allowed_phones').select('phone, note')
+        ]);
+        if (!logErr && Array.isArray(logData)) logs = logData;
+        if (!pErr && Array.isArray(pData)) phoneRows = pData;
       } else {
         logs = JSON.parse(localStorage.getItem('sp_traffic_logs') || '[]');
+        phoneRows = JSON.parse(localStorage.getItem('sp_allowed_phones') || '[]');
       }
+
+      // Buat peta nomor HP -> Nama User (dari kolom note / name)
+      const nameMap = {};
+      phoneRows.forEach(p => {
+        const norm = normalizePhone(p.phone);
+        const label = (p.note || p.name || '').trim();
+        if (norm && label) nameMap[norm] = label;
+      });
+
+      const resolveUserName = (rawPhone) => {
+        if (!rawPhone || rawPhone === 'guest') return 'Tamu';
+        const norm = normalizePhone(rawPhone);
+        return nameMap[norm] || 'User (Tanpa Nama)';
+      };
 
       cachedTrafficLogs = logs;
 
@@ -665,7 +681,7 @@
       tbody.innerHTML = logs.slice(0, 100).map(l => `
         <tr>
           <td class="py-2 pr-3 text-slate-400 whitespace-nowrap">${l.created_at ? new Date(l.created_at).toLocaleString('id-ID') : '-'}</td>
-          <td class="py-2 pr-3 font-mono text-emerald-300">${l.phone || '-'}</td>
+          <td class="py-2 pr-3 font-medium text-emerald-300">${resolveUserName(l.phone)}</td>
           <td class="py-2 pr-3 text-slate-200">${l.event || '-'}</td>
           <td class="py-2 pr-3 text-sky-300">${l.stage || '-'}</td>
         </tr>
