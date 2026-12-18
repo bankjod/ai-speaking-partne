@@ -1010,8 +1010,11 @@
               <span class="inline-block px-3.5 py-2 rounded-2xl rounded-tl-sm bg-sky-900/60 border border-sky-500/40 text-sky-100">${sc.opening}</span>
             </div>
           </div>
-          <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200">
-            <span class="font-semibold text-emerald-400">Contoh teks untuk kamu baca/ucapkan:</span>
+          <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-emerald-400">Contoh teks untuk kamu baca/ucapkan:</span>
+              <button onclick="rotateUserHint()" class="text-[11px] text-emerald-300 hover:text-white underline">🔄 Ganti saran</button>
+            </div>
             <p id="d-user-hint" class="mt-0.5 text-sm text-white font-medium">"${sampleReply}"</p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
@@ -1205,6 +1208,63 @@
       rec.start();
     }
 
+    const L2_TURN_HINTS = {
+      1: [
+        "That sounds great! Do you have any other recommendations?",
+        "Could you tell me more about the price and options?",
+        "Okay, I'd like to go with that one. How long will it take?",
+        "Do you accept card payments or only cash here?",
+        "Awesome, thank you so much for your help today!"
+      ],
+      2: [
+        "I'd like to order the chef's recommendation and a glass of iced tea.",
+        "Could we also get some extra napkins and water, please?",
+        "Everything tastes delicious! Could we have the bill, please?",
+        "Do you accept QRIS or credit card for the payment?",
+        "Thank you very much! We really enjoyed our meal."
+      ],
+      3: [
+        "Do you have this in medium size or a darker color?",
+        "Can I try it on? Where is the fitting room?",
+        "It fits really well! Is there any discount today?",
+        "I'll take this one, please. Do you have a paper bag?",
+        "Thank you so much for helping me find the right size."
+      ],
+      4: [
+        "Is it far to walk from here, or should I take a bus?",
+        "So I just go straight and turn left at the traffic light, right?",
+        "Are there any landmarks nearby so I don't miss it?",
+        "That's really clear, thank you for explaining!",
+        "Have a great day ahead!"
+      ]
+    };
+
+    const GENERIC_L2_HINTS = [
+      "Yes, that sounds really good! Could you explain a little more?",
+      "I see, thanks! What options do I have for this?",
+      "Okay, I'd like to try that. How much does it cost?",
+      "Great, is there anything else I should know before deciding?",
+      "Thank you so much! That really helps me a lot."
+    ];
+
+    let l2HintOffset = 0;
+
+    function getFallbackL2Hint(turnNum, scenarioId) {
+      const pool = L2_TURN_HINTS[scenarioId] || GENERIC_L2_HINTS;
+      const idx = (Math.max(0, turnNum - 2) + l2HintOffset) % pool.length;
+      return pool[idx];
+    }
+
+    function rotateUserHint() {
+      const hintEl = document.getElementById('d-user-hint');
+      if (!hintEl) return;
+      const l2List = MATERIALS.level2_dialog_text || [];
+      const sc = l2List[l2Index % l2List.length] || { id: 0 };
+      l2HintOffset++;
+      const nextText = getFallbackL2Hint(window.l2TurnCount || 2, sc.id);
+      hintEl.textContent = `"${nextText}"`;
+    }
+
     async function sendDialog(blur, spokenText) {
       const txt = String(spokenText || '').trim();
       if (!txt) return;
@@ -1246,6 +1306,7 @@
 
         if (!blur) {
           window.l2TurnCount = (window.l2TurnCount || 1) + 1;
+          l2HintOffset = 0;
           const turnBadge = document.getElementById('l2-turn-badge');
           if (turnBadge) {
             turnBadge.textContent = `Giliran ${window.l2TurnCount}`;
@@ -1255,10 +1316,10 @@
         if (!blur && hintEl) {
           if (nextHint) {
             hintEl.textContent = `"${nextHint}"`;
-          } else if ((window.l2TurnCount || 1) < 6) {
-            hintEl.textContent = '"Yes, that sounds great. Could you tell me more about it?"';
           } else {
-            hintEl.textContent = '"That sounds good! Thank you very much for your help."';
+            const l2List = MATERIALS.level2_dialog_text || [];
+            const sc = l2List[l2Index % l2List.length] || { id: 0 };
+            hintEl.textContent = `"${getFallbackL2Hint(window.l2TurnCount || 2, sc.id)}"`;
           }
         }
 
