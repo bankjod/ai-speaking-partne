@@ -146,6 +146,21 @@
             </div>
           </div>
 
+          <!-- Filter & Diagram Batang Traffic -->
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-bold text-sm text-white">Grafik Aktivitas User</h2>
+              <div class="flex flex-wrap gap-1.5 text-xs" id="traffic-filter-btns">
+                <button onclick="setTrafficPeriod('day')" data-period="day" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold transition">Hari</button>
+                <button onclick="setTrafficPeriod('week')" data-period="week" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Minggu</button>
+                <button onclick="setTrafficPeriod('month')" data-period="month" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Bulan</button>
+                <button onclick="setTrafficPeriod('year')" data-period="year" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Tahun</button>
+                <button onclick="setTrafficPeriod('all')" data-period="all" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Semua</button>
+              </div>
+            </div>
+            <div id="traffic-bar-chart" class="h-44 flex items-end gap-2 pt-6 pb-1 px-2 overflow-x-auto border-t border-slate-800/80"></div>
+          </div>
+
           <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="font-bold text-sm text-white">Log Traffic User Terbaru</h2>
@@ -318,7 +333,7 @@
     // ==================== SUPABASE CONFIG ====================
     // Ganti SUPABASE_URL dan SUPABASE_ANON_KEY dengan milik project Supabase kamu
     const SUPABASE_URL = 'https://wnjkzppgwtrpffizoyqc.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_lI1KAqp1O_hjoaUaq_XwnQ_KT71RnOY';
+    const SUPABASE_ANON_KEY = 'sb_publishable_lI1KAqp1O_hjoaUaq_XwnQ_KT71RnOY';
     const ADMIN_PIN = '667789'; // Ganti dengan PIN admin rahasiamu
 
     let sb = null;
@@ -537,6 +552,70 @@ const SUPABASE_ANON_KEY = 'sb_publishable_lI1KAqp1O_hjoaUaq_XwnQ_KT71RnOY';
       loadAdminPhones();
     }
 
+    let cachedTrafficLogs = [];
+    let currentTrafficPeriod = 'day';
+
+    function setTrafficPeriod(period) {
+      currentTrafficPeriod = period;
+      document.querySelectorAll('#traffic-filter-btns button').forEach(btn => {
+        const active = btn.dataset.period === period;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold transition'
+          : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+      });
+      renderTrafficChart(cachedTrafficLogs, period);
+    }
+
+    function renderTrafficChart(logs, period) {
+      const chart = document.getElementById('traffic-bar-chart');
+      if (!chart) return;
+
+      const now = new Date();
+      const buckets = {};
+
+      logs.forEach(l => {
+        if (!l.created_at) return;
+        const d = new Date(l.created_at);
+        let key = '';
+
+        if (period === 'day') {
+          const diffDays = Math.floor((now - d) / 86400000);
+          if (diffDays > 6) return;
+          key = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+        } else if (period === 'week') {
+          const weekNum = Math.ceil(d.getDate() / 7);
+          const mon = d.toLocaleDateString('id-ID', { month: 'short' });
+          key = `M${weekNum} ${mon}`;
+        } else if (period === 'month') {
+          key = d.toLocaleDateString('id-ID', { month: 'short', year: '2-digit' });
+        } else if (period === 'year') {
+          key = String(d.getFullYear());
+        } else {
+          key = d.toLocaleDateString('id-ID', { month: 'short', year: 'numeric' });
+        }
+
+        buckets[key] = (buckets[key] || 0) + 1;
+      });
+
+      const entries = Object.entries(buckets);
+      if (!entries.length) {
+        chart.innerHTML = '<p class="w-full text-center text-xs text-slate-500 self-center">Belum ada data aktivitas pada periode ini.</p>';
+        return;
+      }
+
+      const maxVal = Math.max(...entries.map(e => e[1]), 1);
+      chart.innerHTML = entries.map(([label, count]) => {
+        const heightPct = Math.max(8, Math.round((count / maxVal) * 100));
+        return `
+          <div class="flex-1 min-w-[44px] h-full flex flex-col items-center justify-end gap-1.5 group">
+            <span class="text-[11px] font-bold text-emerald-300">${count}</span>
+            <div class="w-full max-w-[38px] rounded-t-lg bg-emerald-500/80 group-hover:bg-emerald-400 transition-all" style="height: ${heightPct}%" title="${label}: ${count} aktivitas"></div>
+            <span class="text-[10px] text-slate-400 whitespace-nowrap">${label}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
     async function loadAdminTraffic() {
       const tbody = document.getElementById('admin-traffic-tbody');
       let logs = [];
@@ -545,11 +624,13 @@ const SUPABASE_ANON_KEY = 'sb_publishable_lI1KAqp1O_hjoaUaq_XwnQ_KT71RnOY';
           .from('sp_traffic_logs')
           .select('*')
           .order('created_at', { ascending: false })
-          .limit(100);
+          .limit(500);
         if (!error && Array.isArray(data)) logs = data;
       } else {
         logs = JSON.parse(localStorage.getItem('sp_traffic_logs') || '[]');
       }
+
+      cachedTrafficLogs = logs;
 
       const todayStr = new Date().toISOString().slice(0, 10);
       const uniquePhones = new Set(logs.map(l => l.phone));
@@ -559,12 +640,14 @@ const SUPABASE_ANON_KEY = 'sb_publishable_lI1KAqp1O_hjoaUaq_XwnQ_KT71RnOY';
       document.getElementById('traffic-unique-users').textContent = uniquePhones.size;
       document.getElementById('traffic-today-events').textContent = todayCount;
 
+      renderTrafficChart(logs, currentTrafficPeriod);
+
       if (!logs.length) {
         tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-center text-slate-500">Belum ada aktivitas user.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = logs.map(l => `
+      tbody.innerHTML = logs.slice(0, 100).map(l => `
         <tr>
           <td class="py-2 pr-3 text-slate-400 whitespace-nowrap">${l.created_at ? new Date(l.created_at).toLocaleString('id-ID') : '-'}</td>
           <td class="py-2 pr-3 font-mono text-emerald-300">${l.phone || '-'}</td>
