@@ -11,10 +11,59 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: 'userMessage wajib diisi' });
   }
 
-  // Ambil hanya 6 pesan terakhir agar hemat token & cepat
+  // Ambil 6 pesan terakhir agar hemat token & respon cepat
   const recentHistory = Array.isArray(history) ? history.slice(-6) : [];
+  const defaultSystemPrompt =
+    systemPrompt ||
+    'You are a friendly English speaking partner. Reply naturally in 1-2 short sentences.';
 
-  // 1. Coba Gemini dulu (dukung rotasi beberapa key dipisah koma)
+  // 1. UTAMA: Groq (dukung rotasi beberapa key dipisah koma)
+  const groqKeys = (process.env.GROQ_API_KEY || '')
+    .split(',')
+    .map((k) => k.trim())
+    .filter(Boolean);
+
+  if (groqKeys.length > 0) {
+    const key = groqKeys[Math.floor(Math.random() * groqKeys.length)];
+    const groqModel = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+
+    try {
+      const messages = [
+        { role: 'system', content: defaultSystemPrompt },
+        ...recentHistory.map((m: { role: string; text: string }) => ({
+          role: m.role === 'user' ? 'user' : 'assistant',
+          content: m.text,
+        })),
+        { role: 'user', content: userMessage },
+      ];
+
+      const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${key}`,
+        },
+        body: JSON.stringify({
+          model: groqModel,
+          messages,
+          max_tokens: 120,
+          temperature: 0.7,
+        }),
+      });
+
+      if (groqRes.ok) {
+        const data = await groqRes.json();
+        const reply =
+          data?.choices?.[0]?.message?.content?.trim() ||
+          'Got it! Tell me more about that.';
+        return res.status(200).json({ reply, provider: 'groq' });
+      }
+    } catch (err) {
+      console.error('Groq error, fallback ke Gemini:', err);
+    }
+  }
+
+  // 2. CADANGAN (Fallback): Gemini (dukung rotasi beberapa key dipisah koma)
   const geminiKeys = (process.env.GEMINI_API_KEY || '')
     .split(',')
     .map((k) => k.trim())
@@ -39,9 +88,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: systemPrompt || 'You are a friendly English speaking partner. Reply naturally in 1-2 short sentences.' }],
-            },
+            systemInstruction: { parts: [{ text: defaultSystemPrompt }] },
             contents,
             generationConfig: {
               temperature: 0.7,
@@ -59,52 +106,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         return res.status(200).json({ reply, provider: 'gemini' });
       }
     } catch (err) {
-      console.error('Gemini error, fallback ke Groq:', err);
-    }
-  }
-
-  // 2. Fallback ke Groq jika Gemini tidak tersedia / limit
-  const groqKey = process.env.GROQ_API_KEY;
-  if (groqKey) {
-    try {
-      const groqModel = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
-      const messages = [
-        {
-          role: 'system',
-          content:
-            systemPrompt ||
-            'You are a friendly English speaking partner. Reply naturally in 1-2 short sentences.',
-        },
-        ...recentHistory.map((m: { role: string; text: string }) => ({
-          role: m.role === 'user' ? 'user' : 'assistant',
-          content: m.text,
-        })),
-        { role: 'user', content: userMessage },
-      ];
-
-      const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${groqKey}`,
-        },
-        body: JSON.stringify({
-          model: groqModel,
-          messages,
-          max_tokens: 120,
-          temperature: 0.7,
-        }),
-      });
-
-      if (groqRes.ok) {
-        const data = await groqRes.json();
-        const reply =
-          data?.choices?.[0]?.message?.content?.trim() ||
-          "Got it! Tell me more about that.";
-        return res.status(200).json({ reply, provider: 'groq' });
-      }
-    } catch (err) {
-      console.error('Groq error:', err);
+      console.error('Gemini error:', err);
     }
   }
 
