@@ -1038,11 +1038,12 @@
           <div class="flex flex-wrap gap-2">
             <button onclick="speakText('${item.text.replace(/'/g, "\'")}', 0.85)" class="px-3 py-2 rounded-xl bg-slate-800 text-xs">🔊 0.85x</button>
             <button onclick="speakText('${item.text.replace(/'/g, "\'")}', 1.0)" class="px-3 py-2 rounded-xl bg-slate-800 text-xs">🔊 1.0x</button>
-            <input id="listen-ans" type="text" placeholder="Jawaban inti..." class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
-            <button onclick="checkListen('${st}', '${item.answer.replace(/'/g, "\'")}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold">Cek</button>
-            <button onclick="nextListen('${st}')" class="px-3 py-2 rounded-xl bg-sky-600 text-white text-sm">Lanjut →</button>
+            <button id="listen-mic-btn" onclick="startListenVoice('${st}', '${item.answer.replace(/'/g, "\'")}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition">🎤 Jawab (Mic)</button>
+            <input id="listen-ans" type="text" placeholder="Jawaban inti (atau pakai mic)..." class="flex-1 min-w-[140px] bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
+            <button onclick="checkListen('${st}', '${item.answer.replace(/'/g, "\'")}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold">Cek</button>
+            <button onclick="nextListen('${st}')" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm">Lanjut →</button>
           </div>
-          <div id="stage-fb" class="text-sm"></div>
+          <div id="stage-fb" class="text-sm min-h-[1.25rem]"></div>
         `;
       } else if (st === 'l5') {
         const sc = MATERIALS.level5_dialog_blind[l5Index % MATERIALS.level5_dialog_blind.length];
@@ -1434,6 +1435,47 @@
       }
       saveState();
       renderCurrentStage();
+    }
+
+    function startListenVoice(st, key) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const fb = document.getElementById('stage-fb');
+      const micBtn = document.getElementById('listen-mic-btn');
+      const ansInput = document.getElementById('listen-ans');
+
+      if (!SR) {
+        if (fb) fb.innerHTML = '<span class="text-amber-300">Gunakan Google Chrome untuk mengaktifkan mikrofon.</span>';
+        return;
+      }
+
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.interimResults = false;
+
+      if (micBtn) {
+        micBtn.textContent = '🔴 Mendengarkan...';
+        micBtn.className = 'px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold animate-pulse';
+      }
+      if (fb) fb.innerHTML = '<span class="text-emerald-300">Silakan ucapkan jawabanmu...</span>';
+
+      rec.onresult = (e) => {
+        const transcript = e.results[0][0].transcript.trim();
+        if (ansInput) ansInput.value = transcript;
+        checkListen(st, key);
+      };
+
+      rec.onerror = () => {
+        if (fb) fb.innerHTML = '<span class="text-rose-300">Suara belum tertangkap, silakan coba lagi.</span>';
+      };
+
+      rec.onend = () => {
+        if (micBtn) {
+          micBtn.textContent = '🎤 Jawab (Mic)';
+          micBtn.className = 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition';
+        }
+      };
+
+      rec.start();
     }
 
     function checkListen(st, key) {
