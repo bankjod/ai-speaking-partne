@@ -2119,56 +2119,152 @@
       renderCurrentStage();
     }
 
+    let l6ActiveRec = null;
+    let l6SilenceTimer = null;
+    let l6TranscriptBuffer = '';
+    let l6Recording = false;
+    let l6Finalized = false;
+
+    function stopPresentingVoice(reason = 'manual') {
+      if (l6SilenceTimer) {
+        clearTimeout(l6SilenceTimer);
+        l6SilenceTimer = null;
+      }
+      l6Recording = false;
+      const rec = l6ActiveRec;
+      l6ActiveRec = null;
+      if (rec) {
+        try { rec.onresult = null; rec.onerror = null; rec.onend = null; rec.stop(); } catch (_) {}
+      }
+      const micBtn = document.getElementById('l6-mic-btn');
+      if (micBtn) {
+        micBtn.textContent = '🎤 Start Presenting (Mic)';
+        micBtn.className = 'px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition';
+      }
+      if (reason === 'silence' && !l6Finalized) {
+        finalizePresentingSpeech();
+      }
+    }
+
+    function armPresentingSilenceTimer() {
+      if (l6SilenceTimer) clearTimeout(l6SilenceTimer);
+      l6SilenceTimer = setTimeout(() => {
+        if (!l6Recording || l6Finalized) return;
+        l6Finalized = true;
+        stopPresentingVoice('silence');
+      }, 3200);
+    }
+
+    async function finalizePresentingSpeech() {
+      const fb = document.getElementById('stage-fb');
+      const trBox = document.getElementById('l6-transcript');
+      const transcript = (l6TranscriptBuffer || '').trim();
+      if (!transcript) {
+        if (fb) fb.innerHTML = '<span class="text-amber-300">Belum ada suara presentasi yang tertangkap.</span>';
+        return;
+      }
+      const wordCount = transcript.split(/\s+/).filter(Boolean).length;
+      const safeTr = transcript.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      if (trBox) {
+        trBox.classList.remove('hidden');
+        trBox.innerHTML = `<div class="font-semibold text-emerald-400">Ujaranmu (${wordCount} kata):</div><div class="text-white">"${safeTr}"</div>`;
+      }
+      addXP(wordCount >= 20 ? 40 : 25, 'Presenting Jenjang 6');
+      if (fb) fb.innerHTML = '<span class="text-emerald-400">Sesi presentasi selesai. Sedang menyiapkan saran perbaikan...</span>';
+
+      const fix = await requestDirectGrammarFix(transcript, 'Jenjang 6 • Presenting');
+      if (fix) {
+        const safeFix = fix.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        if (trBox) {
+          trBox.innerHTML += `<div class="pt-1.5 text-amber-300"><b>Perbaikan:</b> "${safeFix}"</div>`;
+        }
+        if (fb) fb.innerHTML = `<span class="text-amber-300">Saran perbaikan langsung: "${safeFix}"</span>`;
+      } else {
+        if (fb) fb.innerHTML = '<span class="text-emerald-400">Bagus! Kalimatmu sudah terdengar natural.</span>';
+      }
+    }
+
     function startPresentingVoice() {
+      if (l6Recording) {
+        l6Finalized = true;
+        stopPresentingVoice('manual');
+        finalizePresentingSpeech();
+        return;
+      }
+
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const fb = document.getElementById('stage-fb');
       const micBtn = document.getElementById('l6-mic-btn');
-      const trBox = document.getElementById('l6-transcript');
       if (!SR) {
         if (fb) fb.innerHTML = '<span class="text-amber-300">Gunakan Google Chrome untuk mengaktifkan mikrofon.</span>';
         return;
       }
+
+      l6TranscriptBuffer = '';
+      l6Finalized = false;
+      l6Recording = true;
+
       const rec = new SR();
+      l6ActiveRec = rec;
       rec.lang = 'en-US';
-      rec.interimResults = false;
+      rec.continuous = true;
+      rec.interimResults = true;
+
       if (micBtn) {
-        micBtn.textContent = '🔴 Merekam Presentasi...';
+        micBtn.textContent = '⏹ Selesai Presentasi (Jeda Otomatis ~3 dtk)';
         micBtn.className = 'px-6 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold animate-pulse';
       }
-      if (fb) fb.innerHTML = '<span class="text-emerald-300">Silakan sampaikan presentasimu mengikuti poin-poin di atas...</span>';
+      if (fb) fb.innerHTML = '<span class="text-emerald-300">Silakan presentasi... AI baru akan memberi saran setelah kamu jeda ~3 detik.</span>';
 
-      rec.onresult = async (e) => {
-        const transcript = e.results[0][0].transcript.trim();
-        const wordCount = transcript.split(/\s+/).filter(Boolean).length;
-        if (trBox) {
+      armPresentingSilenceTimer();
+
+      rec.onresult = (e) => {
+        let finalPart = '';
+        let interimPart = '';
+        for (let i = 0; i < e.results.length; i++) {
+          const piece = e.results[i][0].transcript || '';
+          if (e.results[i].isFinal) finalPart += piece + ' ';
+          else interimPart += piece + ' ';
+        }
+        l6TranscriptBuffer = (finalPart + interimPart).replace(/\s+/g, ' ').trim();
+        const trBox = document.getElementById('l6-transcript');
+        if (trBox && l6TranscriptBuffer) {
+          const safeLive = l6TranscriptBuffer.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
           trBox.classList.remove('hidden');
-          trBox.innerHTML = `<div class="font-semibold text-emerald-400">Ujaranmu (${wordCount} kata):</div><div class="text-white">"${transcript}"</div>`;
+          trBox.innerHTML = `<div class="font-semibold text-sky-300">Sedang merekam...</div><div class="text-slate-200">"${safeLive}"</div>`;
         }
-        addXP(wordCount >= 20 ? 40 : 25, 'Presenting Jenjang 6');
-        if (fb) fb.innerHTML = '<span class="text-emerald-400">Mantap! Sedang mengecek struktur kalimatmu...</span>';
-        const fix = await requestDirectGrammarFix(transcript, 'Jenjang 6 • Presenting');
-        if (fix) {
-          if (trBox) {
-            trBox.innerHTML += `<div class="pt-1.5 text-amber-300"><b>Perbaikan:</b> "${fix}"</div>`;
-          }
-          if (fb) fb.innerHTML = `<span class="text-amber-300">Saran perbaikan langsung: "${fix}"</span>`;
-        } else {
-          if (fb) fb.innerHTML = '<span class="text-emerald-400">Bagus! Kalimatmu sudah terdengar natural.</span>';
-        }
+        armPresentingSilenceTimer();
       };
 
-      rec.onerror = () => {
-        if (fb) fb.innerHTML = '<span class="text-rose-300">Suara belum tertangkap, silakan coba lagi.</span>';
+      rec.onerror = (ev) => {
+        if (ev && ev.error === 'no-speech') {
+          armPresentingSilenceTimer();
+          return;
+        }
+        if (!l6Finalized) {
+          l6Finalized = true;
+          stopPresentingVoice('error');
+          if (fb) fb.innerHTML = '<span class="text-rose-300">Suara belum tertangkap, silakan coba lagi.</span>';
+        }
       };
 
       rec.onend = () => {
-        if (micBtn) {
-          micBtn.textContent = '🎤 Mulai Presentasi (Mic)';
-          micBtn.className = 'px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition';
+        if (!l6Recording || l6Finalized) return;
+        // Restart brief recognition drops during pauses until silence timer triggers
+        try {
+          rec.start();
+        } catch (_) {
+          l6Finalized = true;
+          stopPresentingVoice('silence');
         }
       };
 
-      rec.start();
+      try {
+        rec.start();
+      } catch (_) {
+        l6Recording = false;
+        l6ActiveRec = null;
+      }
     }
 
     function nextDialogScenario(lvl) {
