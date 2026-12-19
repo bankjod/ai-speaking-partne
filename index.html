@@ -507,6 +507,9 @@
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('admin-screen').classList.add('hidden');
       document.getElementById('app-screen').classList.remove('hidden');
+      if (!state.currentStage) {
+        state.currentStage = state.placementDone ? 'l1' : 'placement';
+      }
       renderHeaderAndReport();
       renderCurrentStage();
     }
@@ -754,7 +757,9 @@
       return `${y}-${m}-${d}`;
     };
 
-    let state = JSON.parse(localStorage.getItem('sp_state_v5') || 'null') || {
+    let state = (() => {
+      try { return JSON.parse(localStorage.getItem('sp_state_v5') || 'null'); } catch (_) { return null; }
+    })() || {
       totalXp: 0,
       level: 1,
       todayXp: 0,
@@ -991,7 +996,19 @@
           html += `<span title="Terkunci" class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-600">🔒 ${i}</span>`;
         }
       }
+      html += ` <button onclick="restartPlacementTest()" class="ml-1 px-2 py-0.5 rounded-md bg-sky-900/50 hover:bg-sky-800 border border-sky-700/60 text-sky-300 font-semibold transition">Placement</button>`;
       bar.innerHTML = html;
+    }
+
+    function restartPlacementTest() {
+      ptIndex = 0;
+      ptScore = 0;
+      state.placementDone = false;
+      state.currentStage = 'placement';
+      dialogHistory = [];
+      saveState();
+      renderCurrentStage();
+      showToast('Tes Penempatan Awal dimulai.');
     }
 
     function goToStage(stageKey) {
@@ -2268,7 +2285,7 @@
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      const looksIndonesian = /\b(yang|dan|adalah|dengan|untuk|kamu|saya|dalam|bisa|tidak|atau|karena|kalimat|artinya|bahasa)\b/i.test(text);
+      const looksIndonesian = new RegExp('\\b(yang|dan|adalah|dengan|untuk|kamu|saya|dalam|bisa|tidak|atau|karena|kalimat|artinya|bahasa)\\b', 'i').test(text);
       u.lang = looksIndonesian ? 'id-ID' : (preferLang === 'id-ID' ? 'id-ID' : 'en-US');
       u.rate = u.lang === 'id-ID' ? 1.0 : (Number(state.voiceRate) || 0.85);
       const status = document.getElementById('ask-ai-status');
