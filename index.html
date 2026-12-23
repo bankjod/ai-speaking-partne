@@ -2806,5 +2806,190 @@
       }
     })();
   </script>
+<!-- ==================== STAGE CLEAR CELEBRATION UPDATE ==================== -->
+<style>
+  @keyframes confettiFall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+  .confetti-piece {
+    position: fixed;
+    top: -12px;
+    width: 8px;
+    height: 14px;
+    border-radius: 2px;
+    z-index: 60;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+  }
+</style>
+
+<div id="stage-clear-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="w-full max-w-sm rounded-3xl bg-slate-900 border border-emerald-500/40 p-6 text-center space-y-4 shadow-2xl">
+    <div class="mx-auto w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-4xl">🏆</div>
+    <div class="space-y-1">
+      <p id="sc-badge" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Jenjang Selesai!</p>
+      <h3 id="sc-title" class="text-xl font-extrabold text-white">Mantap!</h3>
+      <p id="sc-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+    </div>
+    <div id="sc-stats" class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-xs text-emerald-300 font-semibold"></div>
+    <button id="sc-continue-btn" onclick="closeStageClearModal()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+      Lanjut →
+    </button>
+  </div>
+</div>
+
+<script>
+  let pendingAfterClear = null;
+
+  function playClearChime() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.09);
+        osc.stop(ctx.currentTime + i * 0.09 + 0.36);
+      });
+    } catch (_) {}
+  }
+
+  function launchClearConfetti() {
+    const colors = ['#10b981', '#38bdf8', '#fbbf24', '#f472b6', '#a78bfa'];
+    for (let i = 0; i < 28; i++) {
+      const el = document.createElement('span');
+      el.className = 'confetti-piece';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.backgroundColor = colors[i % colors.length];
+      el.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+      el.style.animationDelay = (Math.random() * 0.25) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+  }
+
+  function showStageClearModal(clearedLvl, nextLvl = null, afterCallback = null) {
+    const clearedLabel = stageDisplayName('l' + clearedLvl);
+    const nextLabel = nextLvl ? stageDisplayName('l' + nextLvl) : null;
+    pendingAfterClear = typeof afterCallback === 'function' ? afterCallback : null;
+
+    document.getElementById('sc-badge').textContent = nextLvl
+      ? `Jenjang ${clearedLvl} Selesai`
+      : `Semua Jenjang Tuntas!`;
+    document.getElementById('sc-title').textContent = nextLvl
+      ? `Terbuka: Jenjang ${nextLvl}`
+      : `Luar Biasa!`;
+    document.getElementById('sc-desc').textContent = nextLvl
+      ? `Kamu sudah menuntaskan ${clearedLabel}. Berikutnya: ${nextLabel}.`
+      : `Kamu berhasil menuntaskan sesi di ${clearedLabel}. Terus jaga konsistensimu!`;
+    document.getElementById('sc-stats').textContent =
+      `Total XP: ${state.totalXp} XP • Streak: ${state.streak} Hari • Lencana: ${state.badges.length}`;
+    document.getElementById('sc-continue-btn').textContent = nextLvl
+      ? `Lanjut ke Jenjang ${nextLvl} →`
+      : `Tutup & Lanjutkan`;
+
+    document.getElementById('stage-clear-modal').classList.remove('hidden');
+    playClearChime();
+    launchClearConfetti();
+    speakText(
+      nextLvl
+        ? `Awesome work! You have unlocked level ${nextLvl}. Let's keep going!`
+        : `Congratulations! You did an amazing job today!`,
+      0.95
+    );
+  }
+
+  function closeStageClearModal() {
+    document.getElementById('stage-clear-modal').classList.add('hidden');
+    const cb = pendingAfterClear;
+    pendingAfterClear = null;
+    if (cb) cb();
+  }
+
+  // Override: Jenjang 1 -> Jenjang 2
+  function nextL1() {
+    l1Index++;
+    if (l1Index >= 10 && (state.unlockedMaxLevel || 1) < 2) {
+      state.unlockedMaxLevel = 2;
+      showStageClearModal(1, 2, () => offerSmartInterlude(1));
+    } else if (l1Index > 0 && l1Index % 5 === 0) {
+      offerSmartInterlude(1);
+    }
+    saveState();
+    renderCurrentStage();
+  }
+
+  // Override: Jenjang 2, 5, 6, 7
+  function advanceStageFromDialog(lvl) {
+    dialogHistory = [];
+    if (lvl === 2) {
+      addXP(state.translationOn ? 25 : 35, 'Roleplay Jenjang 2', { badge: state.translationOn ? 'Roleplay Ready' : 'No Subtitles' });
+      l2Index++;
+      state.currentStage = 'l3';
+      state.unlockedMaxLevel = Math.max(state.unlockedMaxLevel || 1, 3);
+      showStageClearModal(2, 3, () => offerSmartInterlude(2));
+    } else if (lvl === 5) {
+      addXP(35, 'Diskusi Wacana Jenjang 5');
+      l5Index++;
+      state.currentStage = 'l6';
+      state.unlockedMaxLevel = Math.max(state.unlockedMaxLevel || 1, 6);
+      showStageClearModal(5, 6, () => offerSmartInterlude(5));
+    } else if (lvl === 6) {
+      addXP(40, 'Presenting Jenjang 6');
+      l6Index++;
+      state.currentStage = 'l7';
+      state.unlockedMaxLevel = Math.max(state.unlockedMaxLevel || 1, 7);
+      showStageClearModal(6, 7, () => offerSmartInterlude(6));
+    } else {
+      state.stats.freeTalkDone++;
+      addXP(l5Peeked ? 40 : 55, 'Free Talk Jenjang 7', { badge: state.stats.freeTalkDone >= 3 ? 'Brave Speaker' : null });
+      l7Index++;
+      showStageClearModal(7, null, () => offerSmartInterlude(7));
+    }
+    saveState();
+    renderCurrentStage();
+  }
+
+  // Override: Jenjang 3 & Jenjang 4
+  function nextListen(st) {
+    const shorts = MATERIALS.level3_and_4_listening.short_and_mini_stories || [];
+    const totalL3 = shorts.length;
+    const totalL4 = (MATERIALS.level3_and_4_listening.passages || []).length;
+
+    if (st === 'l3') {
+      l3Index++;
+      if (l3Index >= totalL3) {
+        l3Index = 0;
+        state.currentStage = 'l4';
+        state.unlockedMaxLevel = Math.max(state.unlockedMaxLevel || 1, 4);
+        showStageClearModal(3, 4, () => offerSmartInterlude(3));
+      } else if (l3Index % 5 === 0) {
+        offerSmartInterlude(3);
+      }
+    } else {
+      l4Index++;
+      if (l4Index >= totalL4) {
+        l4Index = 0;
+        state.currentStage = 'l5';
+        state.unlockedMaxLevel = Math.max(state.unlockedMaxLevel || 1, 5);
+        showStageClearModal(4, 5, () => offerSmartInterlude(4));
+      } else if (l4Index % 5 === 0) {
+        offerSmartInterlude(4);
+      }
+    }
+    saveState();
+    renderCurrentStage();
+  }
+</script>
+<!-- ==================== END STAGE CLEAR UPDATE ==================== -->
 </body>
 </html>
