@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AI Speaking Partner</title>
   <meta name="theme-color" content="#070b14" />
   <meta name="color-scheme" content="dark" />
@@ -272,6 +272,40 @@
       *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
     }
   </style>
+<style id="one-screen">
+#app-screen:not(.hidden){display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;overflow:hidden}
+#app-screen>header{flex:none;position:static;padding-top:env(safe-area-inset-top,0px)}
+#app-screen>header>div{padding:.5rem .75rem}
+#app-screen>header h1,#app-screen>header .brand-mark{display:none}
+html body #app-screen>header>div{flex-wrap:nowrap}
+html body #app-screen>header>div>div:last-child{width:auto;justify-content:flex-end}
+#os-xp{flex:none;display:flex;align-items:center;gap:.6rem;padding:.4rem .75rem;font-size:.75rem;width:100%;max-width:48rem;margin:auto;margin-block:0}
+#os-xp i{flex:1;height:6px;border-radius:9px;background:#1e293b;overflow:hidden}
+#os-xp b{display:block;height:100%;width:0;background:#14c48f}
+#app-screen>main{flex:1;min-height:0;width:100%;padding:0 .75rem .5rem;margin-block:0}
+#app-screen>main>*{margin:0}
+.os-tab{display:none;height:100%;min-height:0;flex-direction:column;gap:.5rem}
+.os-tab.on{display:flex}
+.os-scroll{overflow-y:auto;overscroll-behavior:contain}
+.os-scroll>*{flex:none}
+html body #stage-container{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:.6rem;padding:.9rem}
+html body #stage-container>*{margin:0;flex-shrink:0}
+html body #stage-container>.flex-wrap.justify-center{margin-top:auto;gap:.5rem}
+html body #stage-container>.p-6,html body #stage-container>.p-7{padding:1.1rem .9rem;margin-block:auto 0}
+html body #stage-container>#d-chat{flex:1 1 7rem;height:auto;min-height:7rem}
+#stage-container button{min-height:44px}
+#os-tools{flex:none;display:flex;align-items:center;gap:.5rem}
+html body #os-tools>section{flex:1;padding:.35rem .6rem;margin:0}
+#os-nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #1e293b;background:#0d1424;padding-bottom:env(safe-area-inset-bottom,0px)}
+#os-nav button{padding:.4rem 0;min-height:52px;font-size:.75rem;color:#94a3b8}
+#os-nav button span{display:block;font-size:1.15rem}
+#os-nav button.on{color:#34d399;font-weight:700}
+.os-item{width:100%;padding:.9rem 1rem;border-radius:.9rem;background:#131c30;border:1px solid #1e293b;text-align:left;font-size:.9rem}
+#app-screen .ask-fab{display:none}
+#toast-box{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+[id$="-modal"]>div{max-height:calc(100dvh - 2rem);overflow-y:auto}
+@media (max-height:680px){#os-tools .text-slate-400{display:none}html body #stage-container{padding:.7rem;gap:.45rem}}
+</style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
 
@@ -2991,5 +3025,60 @@
   }
 </script>
 <!-- ==================== END STAGE CLEAR UPDATE ==================== -->
+<script id="one-screen-js">
+(function(){
+  var app=document.getElementById('app-screen'); if(!app) return;
+  var main=app.querySelector('main');
+  function $(id){return document.getElementById(id)}
+  function el(tag,attr,html){var e=document.createElement(tag);for(var k in attr)e.setAttribute(k,attr[k]);if(html)e.innerHTML=html;return e}
+  var status=$('status-report-box'), stage=$('stage-container'),
+      speed=$('voice-speed-toggle').closest('section'),
+      bonus=$('game-cap-bar').closest('section'),
+      trans=$('toggle-translation'),
+      reset=app.querySelector('[onclick="resetToLevel1()"]'),
+      out=app.querySelector('[onclick="handleUserLogout()"]');
+  var latihan=el('div',{class:'os-tab on','data-tab':'latihan'}),
+      progres=el('div',{class:'os-tab os-scroll','data-tab':'progres'}),
+      atur=el('div',{class:'os-tab os-scroll','data-tab':'atur'}),
+      tools=el('div',{id:'os-tools'});
+  tools.append(speed,trans);
+  latihan.append(stage,tools);
+  progres.append(status,bonus);
+  var jadwal=el('button',{type:'button',class:'os-item',onclick:'openScheduleModal()'},'🗓️ Atur komitmen & jadwal');
+  atur.append(jadwal);
+  if(reset){reset.className='os-item';atur.append(reset)}
+  if(out){out.className='os-item';out.textContent='↪ Keluar';atur.append(out)}
+  main.append(latihan,progres,atur);
+
+  var xp=el('div',{id:'os-xp'},'<i><b></b></i><span></span>');
+  main.before(xp);
+  function sync(){
+    xp.querySelector('b').style.width=$('report-progress-bar').style.width;
+    xp.querySelector('span').textContent=$('report-today-xp').textContent+' XP hari ini';
+  }
+  var mo=new MutationObserver(sync);
+  mo.observe($('report-progress-bar'),{attributes:true});
+  mo.observe($('report-today-xp'),{childList:true,characterData:true,subtree:true});
+  sync();
+
+  var nav=el('nav',{id:'os-nav'});
+  [['latihan','🎤','Latihan'],['progres','📈','Progres'],['tanya','💬','Tanya AI'],['atur','⚙️','Pengaturan']].forEach(function(t){
+    var b=el('button',{type:'button','data-go':t[0]},'<span>'+t[1]+'</span>'+t[2]);
+    b.onclick=function(){ t[0]==='tanya'?openAskAiModal():show(t[0]) };
+    nav.append(b);
+  });
+  app.append(nav);
+  function show(name){
+    main.querySelectorAll('.os-tab').forEach(function(p){p.classList.toggle('on',p.dataset.tab===name)});
+    nav.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.go===name)});
+  }
+  show('latihan');
+  /* pilih jenjang / ulang jenjang -> kembali ke tab Latihan */
+  $('unlocked-stages-bar').addEventListener('click',function(e){if(e.target.closest('button'))show('latihan')});
+  if(reset)reset.addEventListener('click',function(){show('latihan')});
+  /* setiap login ulang mulai dari tab Latihan */
+  new MutationObserver(function(){if(app.classList.contains('hidden'))show('latihan')}).observe(app,{attributes:true,attributeFilter:['class']});
+})();
+</script>
 </body>
 </html>
