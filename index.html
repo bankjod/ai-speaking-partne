@@ -306,6 +306,32 @@ html body #os-tools>section{flex:1;padding:.35rem .6rem;margin:0}
 [id$="-modal"]>div{max-height:calc(100dvh - 2rem);overflow-y:auto}
 @media (max-height:680px){#os-tools .text-slate-400{display:none}html body #stage-container{padding:.7rem;gap:.45rem}}
 </style>
+<style id="latihan-lapang">
+/* bar kontrol ringkas di atas box latihan */
+html body #os-tools{justify-content:space-between;gap:.5rem}
+html body #os-tools>section{flex:0 1 auto;background:none;border:0;padding:0;flex-wrap:nowrap}
+html body #os-tools>section>div{flex-wrap:nowrap}
+html body #os-tools #voice-speed-toggle button{min-width:2.6rem;min-height:34px}
+/* toggle terjemahan bergaya sakelar (status tetap diatur oleh JS lama) */
+html body #os-tools #toggle-translation{flex:none;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0;font-size:0;background:none!important;box-shadow:none!important;border:0}
+#os-tools #toggle-translation::before{content:"Terjemahan";font-size:.8rem;color:#cbd5e1}
+#os-tools #toggle-translation::after{content:"";width:42px;height:24px;border-radius:99px;background:radial-gradient(circle 9px at 12px 12px,#fff 98%,transparent) #475569}
+#os-tools #toggle-translation.bg-emerald-600::after{background:radial-gradient(circle 9px at 30px 12px,#fff 98%,transparent) #10b981}
+/* box latihan lebih lapang */
+#app-screen>header>div,#app-screen>main,#os-xp{max-width:60rem}
+html body #app-screen>main{padding:0 .5rem .4rem}
+html body #stage-container{padding:1rem .8rem;gap:.75rem}
+html body #stage-container>.rounded-xl.bg-slate-950:not(#d-chat):not(.hidden){flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;margin:0;padding:1.25rem 1rem}
+html body #stage-container>#d-chat{flex:1 1 10rem;min-height:10rem;padding:1rem .75rem}
+/* teks materi lebih besar */
+html body #stage-container .text-2xl{font-size:clamp(1.6rem,6vw,2.25rem);line-height:1.35}
+html body #stage-container #listen-text{font-size:1.2rem;line-height:1.75}
+html body #stage-container #d-chat span.inline-block{font-size:1.05rem;max-width:92%}
+html body #stage-container #d-user-hint{font-size:1.15rem;line-height:1.5}
+html body #stage-container .l2-trans{font-size:.875rem}
+html body #stage-container #l5-passage-box,html body #stage-container ul.text-sm{font-size:1rem;line-height:1.7}
+@media (max-width:359px){#os-tools #toggle-translation::before{content:"ID"}}
+</style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
 
@@ -564,7 +590,7 @@ html body #os-tools>section{flex:1;padding:.35rem .6rem;margin:0}
       <!-- Voice Speed Toggle Bar (di bawah kartu latihan) -->
       <section class="px-4 py-3 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-slate-400 font-medium">🔊 Kecepatan Suara:</span>
+          <span class="text-slate-400 font-medium">🔊 Suara</span>
           <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800 gap-1" id="voice-speed-toggle">
             <button type="button" data-rate="0.6" onclick="setVoiceRate(0.6)" class="px-2.5 py-1 rounded-lg font-semibold transition">0.6x</button>
             <button type="button" data-rate="0.8" onclick="setVoiceRate(0.8)" class="px-2.5 py-1 rounded-lg font-semibold transition">0.8x</button>
@@ -3042,7 +3068,7 @@ html body #os-tools>section{flex:1;padding:.35rem .6rem;margin:0}
       atur=el('div',{class:'os-tab os-scroll','data-tab':'atur'}),
       tools=el('div',{id:'os-tools'});
   tools.append(speed,trans);
-  latihan.append(stage,tools);
+  latihan.append(tools,stage);
   progres.append(status,bonus);
   var jadwal=el('button',{type:'button',class:'os-item',onclick:'openScheduleModal()'},'🗓️ Atur komitmen & jadwal');
   atur.append(jadwal);
