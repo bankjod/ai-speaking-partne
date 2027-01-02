@@ -332,6 +332,10 @@ html body #stage-container .l2-trans{font-size:.875rem}
 html body #stage-container #l5-passage-box,html body #stage-container ul.text-sm{font-size:1rem;line-height:1.7}
 @media (max-width:359px){#os-tools #toggle-translation::before{content:"ID"}}
 </style>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="AI Speaking" />
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
 
@@ -3104,6 +3108,30 @@ html body #stage-container #l5-passage-box,html body #stage-container ul.text-sm
   if(reset)reset.addEventListener('click',function(){show('latihan')});
   /* setiap login ulang mulai dari tab Latihan */
   new MutationObserver(function(){if(app.classList.contains('hidden'))show('latihan')}).observe(app,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(() => {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  let prompt = null, box = null;
+  const later = () => { try { return Date.now() - (+localStorage.getItem('ais-nanti') || 0) < 7 * 864e5; } catch (_) { return false; } };
+  function show() {
+    if (standalone || later()) return;
+    box?.remove();
+    box = document.createElement('div');
+    box.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:92%;max-width:400px;box-sizing:border-box;z-index:9999;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:16px;box-shadow:0 10px 30px #0003;padding:12px;font:13px system-ui';
+    const info = prompt ? 'Buka lebih cepat, seperti aplikasi.' : ios ? 'Di Safari: tekan Bagikan, lalu "Tambah ke Layar Utama".' : 'Buka menu browser (⋮), lalu pilih "Instal aplikasi".';
+    box.innerHTML = '<div style="display:flex;gap:10px;align-items:center"><img src="icon-192.png" alt="" width="40" height="40"><div><b>Pasang AI Speaking di layar utama</b><div>' + info + '</div></div></div><div style="display:flex;gap:8px;margin-top:10px">' + (prompt ? '<button type="button" data-yes style="flex:1;padding:9px;border:0;border-radius:10px;background:#059669;color:#fff;font-weight:700">Pasang</button>' : '') + '<button type="button" data-no style="padding:9px 16px;border:0;border-radius:10px;background:#f1f5f9;color:#0f172a;font-weight:700">Nanti</button></div>';
+    document.body.appendChild(box);
+    const yes = box.querySelector('[data-yes]');
+    if (yes) yes.onclick = async () => { box.remove(); const p = prompt; prompt = null; p.prompt(); await p.userChoice; };
+    box.querySelector('[data-no]').onclick = () => { box.remove(); try { localStorage.setItem('ais-nanti', Date.now()); } catch (_) {} };
+  }
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; show(); });
+  addEventListener('appinstalled', () => box?.remove());
+  addEventListener('load', () => setTimeout(() => { if (!prompt) show(); }, 4000));
 })();
 </script>
 </body>
